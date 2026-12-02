@@ -13,6 +13,7 @@ La API, la base de datos y el panel de administrador siguen siendo los de `curso
 | /limpieza-general/ | Limpieza general | lmg | curso-prl-limpieza-general |
 | /oficinas/ | Personal de oficinas (genérico) | ofg | curso-prl-personal-oficinas |
 | /catering/ | Personal de cátering | cat | curso-prl-catering |
+| /oficinas-indiba/ | Personal de oficinas – INDIBA (cliente) | ind | curso-prl-oficinas-indiba |
 
 ## Cambiar un curso
 1. Edita y confirma (commit) el cambio en el repo de origen del curso, como siempre.

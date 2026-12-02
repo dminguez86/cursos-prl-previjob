@@ -7,3 +7,4 @@ comercio               /workspace/curso-prl-comercio                com
 limpieza-general       /workspace/curso-prl-limpieza-general        lmg
 oficinas               /workspace/curso-prl-personal-oficinas       ofg
 catering               /workspace/curso-prl-catering                cat
+oficinas-indiba        /workspace/curso-prl-oficinas-indiba         ind
