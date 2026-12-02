@@ -1,0 +1,9 @@
+# slug                 repo local                                   id
+actividad-fisica       /workspace/curso-actividad-fisica            taf
+higienista-bucodental  /workspace/curso-higienista-bucodental       hbd
+fisioterapeuta         /workspace/curso-prl-fisioterapeuta          fis
+cocina                 /workspace/curso-prl-personal-cocina         coc
+comercio               /workspace/curso-prl-comercio                com
+limpieza-general       /workspace/curso-prl-limpieza-general        lmg
+oficinas               /workspace/curso-prl-personal-oficinas       ofg
+catering               /workspace/curso-prl-catering                cat
