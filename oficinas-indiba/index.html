@@ -391,7 +391,7 @@ q:[["El teléfono de emergencias en España es:", ["El 010 (información municip
 
 const MODS=[M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11,M12,M13,M14];
 
-window.__COURSE_BUILD__="20261202203100";
+window.__COURSE_BUILD__="20261202205528";
 (function(){try{const B=window.__COURSE_BUILD__,k="prl_ind_build";const o=localStorage.getItem(k);localStorage.setItem(k,B);if(o&&o!==B&&!sessionStorage.getItem("rl_"+B)){sessionStorage.setItem("rl_"+B,"1");location.reload()}}catch(e){}})();
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_ind_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
 const EMPRESA="INDIBA";
@@ -446,7 +446,7 @@ function go(v){if(!U){auth();return}const vk=vkey(v);if(vk&&locked(vk)){lockView
 if(v.p==="home")home();else if(v.p==="exam")exam();else if(v.p==="account")account();else if(v.p==="final")finalTest(v.m);else lesson(v.m,v.p);main.firstElementChild.classList.add("view");scrollTo({top:0,behavior:"smooth"});}
 function lockView(k){nav.classList.remove("open");renderNav(curV);progress();const nx=nextStep();main.innerHTML=`<div class="view"><div class="card alert lockv" role="alert"><h2>🔒 Contenido bloqueado</h2><p>${esc(lockMsg(k))}</p><p>El curso se realiza en orden: cada lección se abre al aprobar el test de la anterior (70 % de aciertos), el test final de cada lección al aprobar todos sus apartados, la siguiente lección al aprobar el test final de la anterior y el examen final al aprobarlo todo.</p><button class="btn" id="gonx">Ir a lo pendiente ▶</button></div></div>`;$("#gonx").onclick=()=>go(parse(nx));scrollTo({top:0,behavior:"smooth"})}
 function nextStep(){for(let m=0;m<MODS.length;m++){const i=MODS[m].L.findIndex((_,j)=>!st.done[m+"-"+j]);if(i>=0)return m+"-"+i;if(!st.done[m+"-final"])return m+"-final"}return "exam"}
-const RACK=`<button type="button" class="hzoom" aria-label="Ampliar la imagen de portada"><img class="zoom" src="assets/portada.webp" data-hd="assets/portada-hd.webp" alt="Personal de oficina trabajando en un espacio luminoso, con una sala de exposición de equipos y el acceso al almacén al fondo">🔍 Ver imagen</button>`;
+const RACK=`<button type="button" class="hzoom" aria-label="Ampliar la imagen de portada"><img class="zoom" src="assets/portada.webp" data-hd="assets/portada-hd.webp" alt="Vestíbulo de INDIBA con la escalera de caracol, el jardín vertical, la exposición de equipos y la recepción">🔍 Ver imagen</button>`;
 function heroX(){const nL=MODS.reduce((a,M)=>a+M.L.length,0),nQ=MODS.reduce((a,M)=>a+M.L.reduce((b,l)=>b+l.q.length,0),0);
 const ks=allKeys(),dn=ks.filter(k=>st.done[k]).length,pc=Math.round(dn/ks.length*100),nx=nextStep();
 const mc=MODS.map((M,m)=>`<div class="mc lc" data-v="${nx.startsWith(m+"-")?nx:m+"-0"}"><span class="n" aria-hidden="true">${String(m).padStart(2,"0")}</span><span class="tag">Lección ${m}</span><h3>${M.t}</h3><p>${M.L.length} ${M.L.length===1?"lección":"lecciones"}</p><div class="mp"><i style="width:${modPct(m)}%"></i></div></div>`).join("");
