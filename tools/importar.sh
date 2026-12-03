@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Importa (o reimporta) un curso desde su repositorio de origen a la carpeta <slug>/ de esta web.
 # Uso: tools/importar.sh <slug> <ruta-repo-origen> <id-curso>
-# Copia index.html, admin/, assets/ y los PDF de la raíz (versión confirmada en git, HEAD) y adapta la página:
+# Copia index.html, admin/, assets/, genially/ (juegos con código, ver README) y los PDF de la raíz (versión confirmada en git, HEAD) y adapta la página:
 #  - cabecera X-Course en las llamadas a la API (todas las carpetas comparten el mismo origen),
 #  - URL absoluta de la API (la web única no sirve /api),
 #  - redirección a la URL con barra final para que las rutas relativas funcionen.
@@ -15,6 +15,7 @@ rm -rf "$dst"; mkdir -p "$dst"
 cp "$tmp/index.html" "$dst/"
 [ -d "$tmp/admin" ] && cp -r "$tmp/admin" "$dst/"
 [ -d "$tmp/assets" ] && cp -r "$tmp/assets" "$dst/"
+[ -d "$tmp/genially" ] && cp -r "$tmp/genially" "$dst/"
 for f in "$tmp"/*.pdf; do [ -e "$f" ] && cp "$f" "$dst/"; done
 rm -rf "$tmp"
 python3 - "$dst/index.html" "$id" <<'PY'

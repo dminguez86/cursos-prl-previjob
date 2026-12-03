@@ -26,3 +26,11 @@ La API, la base de datos y el panel de administrador siguen siendo los de `curso
 
 ## Curso nuevo
 Crea la carpeta con `importar.sh`, añádela a `tools/cursos.txt` y regístrala en `COURSES` de `server.js` (API) con `url` = `https://cursos-prl-previjob.onrender.com/<carpeta>`.
+
+## Juegos (Genially) con código de desbloqueo
+Un apartado de un curso puede llevar un juego exportado de Genially (HTML sin conexión). El juego se sirve como recurso estático de la propia web
+(`<carpeta>/genially/<nombre>/genially.html`, dentro de un iframe del curso) y el test de ese apartado —y todo lo posterior— queda bloqueado hasta que
+el alumno escribe el código que da el juego. El código **no está en el navegador**: lo valida la API y guarda quién lo ha superado.
+`importar.sh` copia la carpeta `genially/` del repo de origen, así que basta con reimportar. Cómo añadir uno nuevo: ver el README del curso (sección «Juegos con código»)
+y el de la API. Resumen: 1) descomprimir el ZIP en `genially/<nombre>/` del repo del curso, 2) `game:{src:"genially/<nombre>/genially.html",t:"…"}` en la lección,
+3) compilar, commit, reimportar y push, 4) dar de alta el código en el panel (🎮 Juegos) o en la variable `JUEGOS_CODES` de la API.
