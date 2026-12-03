@@ -456,7 +456,7 @@ window.__COURSE_BUILD__="20261201083352";
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_lmg_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
 const KEY="curso-prl-lmg-v1";
 const SK="curso-prl-lmg-session",TK="curso-prl-lmg-theme",RK_="curso-prl-lmg-recent";
-const API=location.hostname==="curso-prl-taf-api.onrender.com"?"":"https://curso-prl-taf-api.onrender.com";
+const API="https://curso-prl-taf-api.onrender.com";
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let REV=false;const REVH="94799ddc37cc6029d91239ce08eae8e10e7938ed4a5b0bce603d096d5f76ccca";

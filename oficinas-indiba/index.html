@@ -397,7 +397,7 @@ setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).th
 const EMPRESA="INDIBA";
 const KEY="curso-prl-ind-v1";
 const SK="curso-prl-ind-session",TK="curso-prl-ind-theme",RK_="curso-prl-ind-recent";
-const API=location.hostname==="curso-prl-taf-api.onrender.com"?"":"https://curso-prl-taf-api.onrender.com";
+const API="https://curso-prl-taf-api.onrender.com";
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let REV=false;const REVH="5cd54704ee9b0361675a1a8ff5a8f4ce18d5e9d749999e530c659fd0fcea52f7";

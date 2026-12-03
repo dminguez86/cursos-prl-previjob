@@ -3,6 +3,7 @@
 # Uso: tools/importar.sh <slug> <ruta-repo-origen> <id-curso>
 # Copia index.html, admin/, assets/ y los PDF de la raíz (versión confirmada en git, HEAD) y adapta la página:
 #  - cabecera X-Course en las llamadas a la API (todas las carpetas comparten el mismo origen),
+#  - URL absoluta de la API (la web única no sirve /api),
 #  - redirección a la URL con barra final para que las rutas relativas funcionen.
 set -euo pipefail
 slug="$1"; src="$2"; id="$3"
@@ -26,6 +27,10 @@ if '"X-Course":' not in s:
     s=s.replace(old,'headers:{"Content-Type":"application/json","X-Course":"%s",...(TOKEN'%cid)
 else:
     assert '"X-Course":"%s"'%cid in s, "X-Course de otro curso"
+# En la web única la API está en otro origen: la URL de la API debe ser siempre absoluta.
+api_abs='const API="https://curso-prl-taf-api.onrender.com";'
+s,n=re.subn(r'const API=[^\n;]*;', lambda m: api_abs, s, count=1)
+assert n==1 and api_abs in s, "constante API no encontrada"
 fix='<script>if(!location.pathname.endsWith("/"))location.replace(location.pathname+"/"+location.search+location.hash)</script>'
 if fix not in s:
     s=re.sub(r'(<head[^>]*>)', lambda m:m.group(1)+fix, s, count=1)
