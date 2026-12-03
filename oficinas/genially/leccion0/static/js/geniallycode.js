@@ -11,8 +11,8 @@
   /**
    * Copied by hand from `ui/src/constants/PresentationRecordingWidgetMessages.ts`, which is where
    * this protocol is defined. This file ships as a plain script with no bundler and cannot import
-   * anything, so every literal below has to match that file character for character and nothing
-   * checks that it does.
+   * anything, so every literal below has to match that file character for character.
+   * `ui/src/constants/__test__/PresentationRecordingWidgetProtocolCopy.spec.ts` checks that it does.
    */
   const RECORDING_PROTOCOL_VERSION = 1;
   const RECORDING_ARM = 'PRESENTATION_RECORDING_WIDGET_ARM';
@@ -29,8 +29,8 @@
   const RECORDER_BUNDLE_PATH = 'vendor/rrweb-record-2.1.1.min.js';
 
   /**
-   * Copied by hand from `packages/view-scripts/src/genially/geniallyCode/widgetAudioMessages.ts`,
-   * with the same caveat as above: nothing checks that the two files still agree.
+   * Copied by hand from `packages/view-scripts/src/genially/geniallyCode/widgetAudioMessages.ts`.
+   * This file cannot import it, and no test checks that the two files still agree.
    */
   const WIDGET_AUDIO_PRESENCE = 'audioPresence';
   const WIDGET_AUDIO_MUTE_STATE = 'audioMuteState';
@@ -47,6 +47,781 @@
    */
   const RETRY_CONTROL_ATTRIBUTE = 'data-genially-retry';
   const RETRY_HIDDEN_ATTRIBUTE = 'data-genially-retry-hidden';
+
+  const BANK_QUESTIONS_CONFIG_KEY = 'geniallyBankQuestions';
+  const BANK_RESULT_MAX_LINES = 50;
+  const BANK_RESULT_MAX_LINE_LENGTH = 200;
+  const BANK_NO_ANSWER_TEXT = '—';
+  const BANK_BLANK_IN_STATEMENT = '___';
+  const BANK_FILL_IN_THE_BLANKS_STATEMENT_MAX_LENGTH = 60;
+  const BANK_SHORTENED_STATEMENT_ELLIPSIS = '…';
+
+  const BankLineMark = Object.freeze({
+    Right: '✓ ',
+    Wrong: '✗ ',
+  });
+
+  const BANK_LINE_MARK_LENGTH = BankLineMark.Right.length;
+  const BANK_ANSWER_LINE_MAX_LENGTH = BANK_RESULT_MAX_LINE_LENGTH - BANK_LINE_MARK_LENGTH;
+  const BANK_ANSWER_SEPARATOR = ' → ';
+  const BANK_LINE_STATEMENT_MIN_LENGTH = 20;
+
+  const BankQuestionType = Object.freeze({
+    SingleChoice: 'QUIZ_SINGLE_CHOICE_ACTIVITY',
+    MultipleChoice: 'QUIZ_MULTIPLE_CHOICE_ACTIVITY',
+    TrueFalse: 'TRUE_FALSE_ACTIVITY',
+    Sort: 'SORT_ACTIVITY',
+    FillInTheBlanks: 'FILL_IN_THE_BLANKS_ACTIVITY',
+    ShortAnswer: 'SHORT_ANSWER_ACTIVITY',
+  });
+
+  const BankOutcome = Object.freeze({
+    Passed: 'passed',
+    Failed: 'failed',
+    Unknown: 'unknown',
+  });
+
+  const BankRoundAction = Object.freeze({
+    [BankOutcome.Passed]: 'onCompletedAction',
+    [BankOutcome.Failed]: 'onFailAction',
+    [BankOutcome.Unknown]: 'onCompletedAction',
+  });
+
+  const TRUE_OPTION_ID = 0;
+  const FALSE_OPTION_ID = 1;
+
+  const isRecord = value => typeof value === 'object' && value !== null;
+
+  const shuffled = items => {
+    const copy = [...items];
+
+    for (let index = copy.length - 1; index > 0; index--) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [copy[index], copy[swapIndex]] = [copy[swapIndex], copy[index]];
+    }
+
+    return copy;
+  };
+
+  const readInTheSameOrder = (options, otherOptions) =>
+    options.every((option, position) => option.text === otherOptions[position].text);
+
+  const shuffledAwayFrom = solvedOptions => {
+    const candidate = shuffled(solvedOptions);
+
+    return readInTheSameOrder(candidate, solvedOptions)
+      ? [...candidate.slice(1), ...candidate.slice(0, 1)]
+      : candidate;
+  };
+
+  const DIACRITICS_BUT_THE_TILDE_OF_N =
+    /(?<![nN])[\u0300-\u036f]|(?<=[nN])[\u0300-\u0302\u0304-\u036f]/g;
+
+  const normalizeBankText = text =>
+    String(text ?? '')
+      .normalize('NFD')
+      .replace(DIACRITICS_BUT_THE_TILDE_OF_N, '')
+      .normalize('NFC')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+
+  const bankAnswersOf = question =>
+    Array.isArray(question?.answers) ? question.answers : [];
+
+  const bankBlanksOf = question =>
+    (Array.isArray(question?.segments) ? question.segments : []).filter(
+      segment => segment?.type === 'blank',
+    );
+
+  const bankOptionTextsOf = question =>
+    question?.type === BankQuestionType.FillInTheBlanks
+      ? bankBlanksOf(question).map(blank => blank.answer)
+      : bankAnswersOf(question).map(answer => answer?.text);
+
+  const toBankOptions = question =>
+    bankOptionTextsOf(question).map((text, id) => ({ id, text: String(text ?? '') }));
+
+  const solvedSortOptionsOf = question => {
+    const answers = bankAnswersOf(question);
+
+    return toBankOptions(question).sort(
+      (option, otherOption) =>
+        answers[option.id].correctOrder - answers[otherOption.id].correctOrder,
+    );
+  };
+
+  const buildBankAnswerOptions = question => {
+    switch (question.type) {
+      case BankQuestionType.SingleChoice:
+      case BankQuestionType.MultipleChoice:
+        return shuffled(toBankOptions(question));
+      case BankQuestionType.TrueFalse:
+        return toBankOptions(question);
+      case BankQuestionType.Sort:
+        return shuffledAwayFrom(solvedSortOptionsOf(question));
+      case BankQuestionType.FillInTheBlanks:
+        return shuffledAwayFrom(toBankOptions(question));
+      default:
+        return [];
+    }
+  };
+
+  const responseOptionIdsOf = response =>
+    Array.isArray(response?.optionIds) ? response.optionIds : [];
+
+  const responseTextsOf = (question, response) => {
+    if (Array.isArray(response?.texts)) {
+      return response.texts.map(text => String(text ?? ''));
+    }
+
+    const optionTexts = bankOptionTextsOf(question);
+
+    return responseOptionIdsOf(response).map(id => String(optionTexts[id] ?? ''));
+  };
+
+  const isMultipleChoiceRight = (question, optionIds) => {
+    const correctIds = bankAnswersOf(question).flatMap((answer, id) =>
+      answer?.isCorrect === true ? [id] : [],
+    );
+
+    return (
+      new Set(optionIds).size === correctIds.length &&
+      optionIds.length === correctIds.length &&
+      correctIds.every(id => optionIds.includes(id))
+    );
+  };
+
+  const isSortRight = (question, response) => {
+    const solvedOptions = solvedSortOptionsOf(question);
+    const givenTexts = responseTextsOf(question, response);
+
+    return (
+      solvedOptions.length > 0 &&
+      givenTexts.length === solvedOptions.length &&
+      solvedOptions.every((option, position) => option.text === givenTexts[position])
+    );
+  };
+
+  const areBlanksRight = (question, response) => {
+    const blanks = bankBlanksOf(question);
+    const givenTexts = responseTextsOf(question, response);
+
+    return (
+      blanks.length > 0 &&
+      blanks.every(
+        (blank, position) =>
+          normalizeBankText(givenTexts[position]) === normalizeBankText(blank.answer),
+      )
+    );
+  };
+
+  const isShortAnswerRight = (question, response) => {
+    const [typedText] = responseTextsOf(question, response);
+
+    return (
+      typedText !== undefined &&
+      bankAnswersOf(question).some(
+        answer => normalizeBankText(answer?.text) === normalizeBankText(typedText),
+      )
+    );
+  };
+
+  const isBankResponseRight = (question, response) => {
+    if (!isRecord(question) || !isRecord(response)) {
+      return false;
+    }
+
+    const optionIds = responseOptionIdsOf(response);
+    const [onlyOptionId] = optionIds;
+
+    switch (question.type) {
+      case BankQuestionType.SingleChoice:
+        return (
+          optionIds.length === 1 &&
+          bankAnswersOf(question)[onlyOptionId]?.isCorrect === true
+        );
+      case BankQuestionType.MultipleChoice:
+        return isMultipleChoiceRight(question, optionIds);
+      case BankQuestionType.TrueFalse:
+        return (
+          optionIds.length === 1 &&
+          [TRUE_OPTION_ID, FALSE_OPTION_ID].includes(onlyOptionId) &&
+          (onlyOptionId === TRUE_OPTION_ID) === question.isCorrect
+        );
+      case BankQuestionType.Sort:
+        return isSortRight(question, response);
+      case BankQuestionType.FillInTheBlanks:
+        return areBlanksRight(question, response);
+      case BankQuestionType.ShortAnswer:
+        return isShortAnswerRight(question, response);
+      default:
+        return false;
+    }
+  };
+
+  const toPlayedResults = results =>
+    Array.isArray(results)
+      ? results.filter(result => isRecord(result) && isRecord(result.question))
+      : [];
+
+  const bankStatementOf = question => {
+    const statement = String(question.question ?? '').trim();
+
+    if (statement !== '' || !Array.isArray(question.segments)) {
+      return statement;
+    }
+
+    return question.segments
+      .map(segment =>
+        segment?.type === 'blank' ? BANK_BLANK_IN_STATEMENT : String(segment?.text ?? ''),
+      )
+      .join('')
+      .trim();
+  };
+
+  const shortenedAtAWord = (text, maxLength) => {
+    if (text.length <= maxLength) {
+      return text;
+    }
+
+    const cut = text.slice(0, maxLength - BANK_SHORTENED_STATEMENT_ELLIPSIS.length);
+    const isCutBetweenWords = /\s/.test(text[cut.length]);
+    const lastSpace = cut.lastIndexOf(' ');
+    const wholeWords =
+      isCutBetweenWords || lastSpace <= 0 ? cut : cut.slice(0, lastSpace);
+
+    return `${wholeWords.trimEnd()}${BANK_SHORTENED_STATEMENT_ELLIPSIS}`;
+  };
+
+  const bankStatementMaxLengthOf = question =>
+    question.type === BankQuestionType.FillInTheBlanks
+      ? BANK_FILL_IN_THE_BLANKS_STATEMENT_MAX_LENGTH
+      : BANK_ANSWER_LINE_MAX_LENGTH;
+
+  const bankLineStatementOf = (question, answerText) => {
+    const roomLeftByTheAnswer =
+      BANK_ANSWER_LINE_MAX_LENGTH - BANK_ANSWER_SEPARATOR.length - answerText.length;
+
+    return shortenedAtAWord(
+      bankStatementOf(question),
+      Math.min(
+        bankStatementMaxLengthOf(question),
+        Math.max(BANK_LINE_STATEMENT_MIN_LENGTH, roomLeftByTheAnswer),
+      ),
+    );
+  };
+
+  const bankAnswerTextOf = (question, response) => {
+    const texts = responseTextsOf(question, response);
+
+    return texts.every(text => text.trim() === '')
+      ? BANK_NO_ANSWER_TEXT
+      : texts.join(', ');
+  };
+
+  const bankAnswerLineTextOf = (question, response) => {
+    const answerText = bankAnswerTextOf(question, response);
+
+    return `${bankLineStatementOf(question, answerText)}${BANK_ANSWER_SEPARATOR}${answerText}`;
+  };
+
+  const toBankAnswerLine = ({ question, response, isRight }) => ({
+    text: bankAnswerLineTextOf(question, response).slice(0, BANK_ANSWER_LINE_MAX_LENGTH),
+    isRight: isRight === true,
+  });
+
+  const toBankSummaryLines = summary =>
+    (Array.isArray(summary) ? summary : [])
+      .filter(text => typeof text === 'string' && text.trim() !== '')
+      .map(text => ({ text: text.slice(0, BANK_RESULT_MAX_LINE_LENGTH), isRight: null }));
+
+  const toBankDetailValue = ({ text, isRight }) => {
+    if (isRight === null) {
+      return text;
+    }
+
+    return `${isRight ? BankLineMark.Right : BankLineMark.Wrong}${text}`;
+  };
+
+  const fromBankDetailValue = value => {
+    if (value.startsWith(BankLineMark.Right)) {
+      return { text: value.slice(BANK_LINE_MARK_LENGTH), isRight: true };
+    }
+
+    if (value.startsWith(BankLineMark.Wrong)) {
+      return { text: value.slice(BANK_LINE_MARK_LENGTH), isRight: false };
+    }
+
+    return { text: value, isRight: null };
+  };
+
+  const toSavedBankResult = ({ question, isRight, response }) => ({
+    id: question.id,
+    type: question.type,
+    isRight: isRight === true,
+    response: response ?? null,
+  });
+
+  const isSavedBankResponseValid = (question, response) => {
+    if (response === null || response === undefined) {
+      return true;
+    }
+
+    if (Array.isArray(response.texts)) {
+      return response.texts.every(text => typeof text === 'string');
+    }
+
+    const optionCount = bankOptionTextsOf(question).length;
+
+    return (
+      Array.isArray(response.optionIds) &&
+      response.optionIds.every(
+        id => id === null || (Number.isInteger(id) && id >= 0 && id < optionCount),
+      )
+    );
+  };
+
+  const toRestoredBankResult = (question, saved) =>
+    isRecord(saved) &&
+    saved.id === question.id &&
+    saved.type === question.type &&
+    typeof saved.isRight === 'boolean' &&
+    isSavedBankResponseValid(question, saved.response)
+      ? { question, isRight: saved.isRight, response: saved.response ?? null }
+      : null;
+
+  const toBankOutcome = isCorrect => {
+    if (typeof isCorrect !== 'boolean') {
+      return BankOutcome.Unknown;
+    }
+
+    return isCorrect ? BankOutcome.Passed : BankOutcome.Failed;
+  };
+
+  const toBankScore = score =>
+    Number.isFinite(score?.value) && Number.isFinite(score?.max)
+      ? { value: score.value, max: score.max }
+      : null;
+
+  const toBankDetailLines = detail =>
+    detail?.type === 'stringList' && Array.isArray(detail.value)
+      ? detail.value.filter(line => typeof line === 'string').map(fromBankDetailValue)
+      : [];
+
+  const toRestoredBankStart = (start, questionCount) =>
+    Number.isInteger(start) && start >= 0 && start < questionCount ? start : 0;
+
+  const toQuestionsPerRound = (wanted, questionCount) =>
+    Number.isInteger(wanted) && wanted > 0
+      ? Math.min(wanted, questionCount)
+      : questionCount;
+
+  const followRoundRule = (rule, results, fallback) => {
+    if (typeof rule !== 'function') {
+      return fallback;
+    }
+
+    try {
+      return rule(results);
+    } catch {
+      return fallback;
+    }
+  };
+
+  const copyOfBankResult = result => JSON.parse(JSON.stringify(result));
+
+  const isTextList = value =>
+    Array.isArray(value) && value.every(text => typeof text === 'string');
+
+  const hasSavedRoundStarted = savedState =>
+    isRecord(savedState?.extras) || savedState?.isOver === true;
+
+  const summaryTextsOf = result =>
+    result.lines.filter(line => line.isRight === null).map(line => line.text);
+
+  const toRoundResultEntry = ({ question, response, isRight }) => ({
+    question,
+    response,
+    isRight,
+  });
+
+  class GeniallyBank {
+    constructor(sdk) {
+      this._sdk = sdk;
+      this._previousResultCallbacks = [];
+      this._notifiedPreviousResult = JSON.stringify(null);
+      this._load(undefined, undefined);
+    }
+
+    _load(receivedQuestions, stateConfig) {
+      this._questions = Array.isArray(receivedQuestions)
+        ? receivedQuestions.filter(isRecord)
+        : [];
+      this._position = 0;
+      this._hasMoved = false;
+      this._answerOptions = new WeakMap();
+      this._persistsProgress = stateConfig?.persist === true;
+      this._round = null;
+    }
+
+    getQuestion() {
+      return this._questions[this._position] ?? null;
+    }
+
+    _moveOn() {
+      this._position = (this._position + 1) % this._questions.length;
+      this._hasMoved = true;
+    }
+
+    getQuestionCount() {
+      return this._questions.length;
+    }
+
+    getAnswerOptions(question) {
+      if (!isRecord(question)) {
+        return [];
+      }
+
+      if (!this._answerOptions.has(question)) {
+        this._answerOptions.set(question, buildBankAnswerOptions(question));
+      }
+
+      return this._answerOptions.get(question).map(option => ({ ...option }));
+    }
+
+    _isRight(question, response) {
+      return isBankResponseRight(question, response);
+    }
+
+    normalizeText(text) {
+      return normalizeBankText(text);
+    }
+
+    _resultOf(results, options) {
+      const playedResults = toPlayedResults(results);
+      const rightCount = playedResults.filter(result => result.isRight === true).length;
+      const unreachedCount = Math.max(0, options?.unreachedCount ?? 0);
+      const questionCount = playedResults.length + unreachedCount;
+      const hasPassed =
+        typeof options?.passed === 'boolean'
+          ? options.passed
+          : questionCount > 0 && rightCount === questionCount;
+
+      const lines = [
+        ...toBankSummaryLines(options?.summary),
+        ...playedResults.map(toBankAnswerLine),
+      ].slice(0, BANK_RESULT_MAX_LINES);
+
+      return {
+        outcome: hasPassed ? BankOutcome.Passed : BankOutcome.Failed,
+        score: questionCount > 0 ? { value: rightCount, max: questionCount } : null,
+        lines,
+        detail: { type: 'stringList', value: lines.map(toBankDetailValue) },
+      };
+    }
+
+    startRound(rules) {
+      const previousRound = this._round;
+
+      this._round = {
+        rules: {
+          endsEarly: rules?.endsEarly,
+          passed: rules?.passed,
+          summary: rules?.summary,
+        },
+        size: toQuestionsPerRound(rules?.questionsPerRound, this._questions.length),
+        start: this._position,
+        results: [],
+        isOver: false,
+        result: null,
+        extras: null,
+      };
+
+      if (previousRound && (previousRound.results.length > 0 || previousRound.isOver)) {
+        this._saveProgress();
+      }
+    }
+
+    answer(response, decided) {
+      const round = this._round;
+      const question = this.getQuestion();
+
+      if (!round || round.isOver || !question || this.previousResult() !== null) {
+        return null;
+      }
+
+      const result = {
+        question,
+        response: response ?? null,
+        isRight:
+          typeof decided?.isRight === 'boolean'
+            ? decided.isRight
+            : this._isRight(question, response),
+      };
+
+      round.results.push(result);
+      this._moveOn();
+
+      const endsEarly =
+        followRoundRule(round.rules.endsEarly, this.getRoundResults(), false) === true;
+
+      if (round.results.length >= round.size || endsEarly) {
+        this._finishRound(round);
+      }
+
+      this._saveProgress();
+
+      return toRoundResultEntry(result);
+    }
+
+    finishRound() {
+      const round = this._round;
+
+      if (
+        !round ||
+        round.isOver ||
+        this._questions.length === 0 ||
+        this.previousResult() !== null
+      ) {
+        return null;
+      }
+
+      this._finishRound(round);
+      this._saveProgress();
+
+      return this.getRoundResult();
+    }
+
+    isRoundOver() {
+      return this._round?.isOver === true;
+    }
+
+    getRoundResults() {
+      return (this._round?.results ?? []).map(toRoundResultEntry);
+    }
+
+    getRoundProgress() {
+      return {
+        answered: this._round?.results.length ?? 0,
+        total: this._round?.size ?? 0,
+      };
+    }
+
+    getRoundResult() {
+      const round = this._round;
+
+      if (!round) {
+        return this._resultOfRound({ rules: {}, results: [] });
+      }
+
+      if (!round.isOver) {
+        return this._resultOfRound(round);
+      }
+
+      round.result = round.result ?? this._resultOfRound(round);
+
+      return copyOfBankResult(round.result);
+    }
+
+    saveExtras(extras) {
+      if (!this._round) {
+        return;
+      }
+
+      this._round.extras = isRecord(extras) ? copyOfBankResult(extras) : null;
+      this._saveProgress();
+    }
+
+    _resultOfRound(round) {
+      const results = round.results.map(toRoundResultEntry);
+      const unreachedResults = round.isOver ? this._unreachedResultsOf(round) : [];
+      const result = this._resultOf(results, {
+        passed: followRoundRule(
+          round.rules.passed,
+          [...results, ...unreachedResults],
+          undefined,
+        ),
+        summary:
+          round.restoredSummary ?? followRoundRule(round.rules.summary, results, []),
+        unreachedCount: unreachedResults.length,
+      });
+
+      return this._sdk.tracking.isScoreable === false
+        ? { ...result, outcome: BankOutcome.Unknown }
+        : result;
+    }
+
+    _unreachedResultsOf(round) {
+      const questionCount = this._questions.length;
+      const firstUnreached = round.start + round.results.length;
+
+      return Array.from(
+        { length: Math.max(0, round.size - round.results.length) },
+        (_, offset) => ({
+          question: this._questions[(firstUnreached + offset) % questionCount],
+          response: null,
+          isRight: false,
+        }),
+      );
+    }
+
+    _finishRound(round) {
+      round.isOver = true;
+      round.result = this._resultOfRound(round);
+      this._fireRoundResult(round.result);
+      this._runRoundAction(round.result.outcome);
+    }
+
+    _fireRoundResult({ outcome, score, detail }) {
+      if (!this._sdk.canTrack()) {
+        return;
+      }
+
+      this._sdk.fireInteractivity({
+        type: 'tracking',
+        ...(this._sdk.tracking.isScoreable === true
+          ? { success: outcome === BankOutcome.Passed }
+          : {}),
+        ...(this._sdk.tracking.isScoreable === true && score ? { score } : {}),
+        ...(detail.value.length > 0 ? { detail } : {}),
+      });
+    }
+
+    _runRoundAction(outcome) {
+      const action = this._sdk.config?.[BankRoundAction[outcome]];
+
+      if (action) {
+        this._sdk.runAction(action);
+      }
+    }
+
+    previousResult() {
+      const { isTrackable, isScoreable, trackingState } = this._sdk.tracking;
+
+      if (!isTrackable || isScoreable !== true || trackingState?.canAnswer !== false) {
+        return null;
+      }
+
+      const previousAnswer = trackingState.previousAnswer;
+
+      return {
+        outcome: toBankOutcome(previousAnswer?.isCorrect),
+        score: toBankScore(previousAnswer?.score),
+        lines: toBankDetailLines(previousAnswer?.detail),
+      };
+    }
+
+    onPreviousResult(callback) {
+      this._previousResultCallbacks.push(callback);
+
+      queueMicrotask(() => {
+        const previousResult = this.previousResult();
+        this._notifiedPreviousResult = JSON.stringify(previousResult);
+        callback(previousResult);
+      });
+    }
+
+    _notifyPreviousResult() {
+      const previousResult = JSON.stringify(this.previousResult());
+
+      if (previousResult === this._notifiedPreviousResult) {
+        return;
+      }
+
+      this._notifiedPreviousResult = previousResult;
+      this._previousResultCallbacks.forEach(callback => {
+        callback(this.previousResult());
+      });
+    }
+
+    _saveProgress() {
+      if (!this._persistsProgress || !this._round) {
+        return;
+      }
+
+      const { start, results, isOver, extras, result } = this._round;
+      const summary = isOver && result ? summaryTextsOf(result) : [];
+
+      this._sdk.setState({
+        start,
+        results: results.map(toSavedBankResult),
+        isOver,
+        ...(extras ? { extras } : {}),
+        ...(summary.length > 0 ? { summary } : {}),
+      });
+    }
+
+    restoreProgress() {
+      if (!this._persistsProgress) {
+        return Promise.resolve(null);
+      }
+
+      return this._sdk.getState().then(savedState => {
+        const round = this._round;
+
+        if (
+          !round ||
+          this._hasMoved ||
+          this._questions.length === 0 ||
+          this.previousResult() !== null
+        ) {
+          return null;
+        }
+
+        const start = toRestoredBankStart(savedState?.start, this._questions.length);
+        const restoredResults = this._toRestoredResults(
+          savedState?.results,
+          round.size,
+          start,
+        );
+
+        if (
+          restoredResults === null ||
+          (restoredResults.length === 0 && !hasSavedRoundStarted(savedState))
+        ) {
+          return null;
+        }
+
+        round.start = start;
+        round.results = restoredResults;
+        round.isOver = savedState.isOver === true || restoredResults.length >= round.size;
+        round.result = null;
+        round.restoredSummary =
+          round.isOver && isTextList(savedState.summary)
+            ? [...savedState.summary]
+            : undefined;
+        round.extras = isRecord(savedState.extras)
+          ? copyOfBankResult(savedState.extras)
+          : null;
+        this._position = (start + restoredResults.length) % this._questions.length;
+        this._hasMoved = true;
+
+        return {
+          results: this.getRoundResults(),
+          extras: round.extras ? copyOfBankResult(round.extras) : null,
+          isOver: round.isOver,
+        };
+      });
+    }
+
+    _toRestoredResults(savedResults, size, start) {
+      const questionCount = this._questions.length;
+
+      if (!Array.isArray(savedResults) || savedResults.length > size) {
+        return null;
+      }
+
+      const restoredResults = savedResults.map((savedResult, offset) =>
+        toRestoredBankResult(
+          this._questions[(start + offset) % questionCount],
+          savedResult,
+        ),
+      );
+
+      return restoredResults.every(Boolean) ? restoredResults : null;
+    }
+  }
 
   const isGeniallyOrigin = origin => {
     try {
@@ -89,6 +864,7 @@
       this.offline = false;
       this.isStaticDisplayForced = false;
       this._tracking = { isTrackable: false };
+      this.bank = new GeniallyBank(this);
       // Only trustworthy while this script is being evaluated; from any later callback it reads
       // as null.
       this._sdkScriptUrl = document.currentScript ? document.currentScript.src : null;
@@ -179,6 +955,10 @@
           if (event.data.type === 'init') {
             const initialConfig = event.data.data;
             this._tracking = initialConfig.tracking || { isTrackable: false };
+            this.bank._load(
+              initialConfig[BANK_QUESTIONS_CONFIG_KEY],
+              initialConfig.state,
+            );
             this.config = initialConfig;
             this.isThumbnail = initialConfig.isThumbnail;
             this.setAppMode(initialConfig.appMode);
@@ -211,6 +991,9 @@
             }
 
             resolve(initialConfig);
+
+            // The widget paints when connect() resolves, right after this.
+            this._announcePainted();
           } else if (event.data.type === 'config') {
             this.updateFonts(event.data.data);
 
@@ -220,6 +1003,7 @@
           } else if (event.data.type === 'iframeTrackingState') {
             this._tracking = { ...this._tracking, trackingState: event.data.data };
             this.fireEvent('trackingState', event.data.data);
+            this.bank._notifyPreviousResult();
           } else if (event.data.type === WIDGET_AUDIO_MUTE_STATE) {
             this._applyAudioMuteState(event.data.data?.muted === true);
           } else if (event.data.type === 'palette') {
@@ -341,6 +1125,33 @@
      * The stylesheet goes in on first use rather than at construction, so a widget that is never
      * told anything about retry pays nothing for it.
      */
+    // 'ready' is the widget's first heartbeat, before it has any configuration. 'painted' tells the
+    // host it has received init and painted with it: the page and its fonts loaded and two frames
+    // drawn. A widget that loads more on its own later isn't covered: it is the best signal a
+    // script outside the widget's code can give. Once per document.
+    _announcePainted() {
+      if (this._paintedAnnounced) {
+        return;
+      }
+      this._paintedAnnounced = true;
+
+      const loaded =
+        document.readyState === 'complete'
+          ? Promise.resolve()
+          : new Promise(resolve =>
+              window.addEventListener('load', resolve, { once: true }),
+            );
+      const fonts = document.fonts?.ready ?? Promise.resolve();
+      const nextPaint = () =>
+        new Promise(resolve =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+
+      Promise.all([loaded, fonts])
+        .then(nextPaint)
+        .then(() => window.parent.postMessage({ type: 'painted' }, '*'));
+    }
+
     _applyRetryButtonVisibility(showRetryButton) {
       this._injectRetryStyle();
 
