@@ -8,3 +8,4 @@ limpieza-general       /workspace/curso-prl-limpieza-general        lmg
 oficinas               /workspace/curso-prl-personal-oficinas       ofg
 catering               /workspace/curso-prl-catering                cat
 oficinas-indiba        /workspace/curso-prl-oficinas-indiba         ind
+camarero               /workspace/curso-prl-camarero                cam

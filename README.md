@@ -14,6 +14,7 @@ La API, la base de datos y el panel de administrador siguen siendo los de `curso
 | /oficinas/ | Personal de oficinas (genérico) | ofg | curso-prl-personal-oficinas |
 | /catering/ | Personal de cátering | cat | curso-prl-catering |
 | /oficinas-indiba/ | Personal de oficinas – INDIBA (cliente) | ind | curso-prl-oficinas-indiba |
+| /camarero/ | Camarero/a | cam | curso-prl-camarero |
 
 ## Cambiar un curso
 1. Edita y confirma (commit) el cambio en el repo de origen del curso, como siempre.

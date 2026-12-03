@@ -1,0 +1,5 @@
+Pictogramas de peligro oficiales del Reglamento (CE) 1272/2008 (CLP), anexo V / SGA (GHS) de la ONU.
+Archivos SVG de Wikimedia Commons (GHS-pictogram-explos, flamme, rondflam, bottle, acid, skull, exclam, silhouette, pollu),
+de dominio público (obras sin derechos de autor; símbolos oficiales del SGA de la UNECE).
+ghs01=Explosivo · ghs02=Inflamable · ghs03=Comburente · ghs04=Gas a presión · ghs05=Corrosivo
+ghs06=Toxicidad aguda · ghs07=Irritante/nocivo · ghs08=Peligro grave para la salud · ghs09=Peligro para el medio ambiente
