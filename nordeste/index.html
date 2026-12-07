@@ -344,7 +344,7 @@ q:[["¿Qué significa PAS?",["Parar, Andar, Salir","Proteger, Avisar, Socorrer",
 
 const MODS=[M1,M2,M3,M4,M5,M6,M7,M8,M9];
 
-window.__COURSE_BUILD__="20261207115451";
+window.__COURSE_BUILD__="20261207115813";
 (function(){try{const B=window.__COURSE_BUILD__,k="prl_nor_build";const o=localStorage.getItem(k);localStorage.setItem(k,B);if(o&&o!==B&&!sessionStorage.getItem("rl_"+B)){sessionStorage.setItem("rl_"+B,"1");location.reload()}}catch(e){}})();
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_nor_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
 const EMPRESA="NORDESTE SERVICIOS INTEGRALES 2003, S.L.U.";
@@ -353,7 +353,7 @@ const SK="curso-prl-ind-session",TK="curso-prl-ind-theme",RK_="curso-prl-ind-rec
 const API="https://curso-prl-taf-api.onrender.com";
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let REV=false;const REVH="5cd54704ee9b0361675a1a8ff5a8f4ce18d5e9d749999e530c659fd0fcea52f7";
+let REV=false;const REVH="7423d4b60a862fe4575a72ec4fb387c9d6ec9460fba9ea490f51fd04d08264a1";
 let U=null,TOKEN=null,st={done:{},scores:{}},syncT=null,syncing=false,ver=0,again=false;
 async function api(p,o={}){const r=await fetch(API+p,{...o,headers:{"Content-Type":"application/json","X-Course":"nor",...(TOKEN?{Authorization:"Bearer "+TOKEN}:{})}});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,j}}
 function syncState(s){const el=document.getElementById("sync");if(!el)return;el.dataset.s=s;el.textContent={ok:"☁️ Sincronizado",wait:"⏳ Guardando…",off:"📴 Sin conexión · guardado en este dispositivo",err:"⚠️ Pendiente de sincronizar"}[s]||"";}
