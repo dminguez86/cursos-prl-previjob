@@ -16,6 +16,7 @@ La API, la base de datos y el panel de administrador siguen siendo los de `curso
 | /oficinas-indiba/ | Personal de oficinas – INDIBA (cliente) | ind | curso-prl-oficinas-indiba |
 | /camarero/ | Camarero/a | cam | curso-prl-camarero |
 | /nordeste/ | Auxiliar de Servicios – NORDESTE (cliente) | nor | curso-prl-auxiliar-servicios-nordeste |
+| /profesor-autoescuela/ | Profesor/a de autoescuela | aut | curso-prl-profesor-autoescuela |
 
 ## Cambiar un curso
 1. Edita y confirma (commit) el cambio en el repo de origen del curso, como siempre.
