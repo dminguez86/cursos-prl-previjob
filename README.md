@@ -19,6 +19,8 @@ La API, la base de datos y el panel de administrador siguen siendo los de `curso
 | /profesor-autoescuela/ | Profesor/a de autoescuela | aut | curso-prl-profesor-autoescuela |
 | /enfermero-residencia/ | Enfermero/a en residencia geriátrica | enf | curso-prl-enfermero-residencia |
 | /auxiliar-enfermeria-residencia/ | Auxiliar de enfermería en residencia geriátrica | tca | curso-prl-auxiliar-enfermeria-residencia |
+| /barista/ | Barista | bar | curso-prl-barista |
+| /limpieza-clumtel/ | Personal de limpieza – Clumtel Premium (cliente) | lim | curso-prl-personal-limpieza |
 
 ## Cambiar un curso
 1. Edita y confirma (commit) el cambio en el repo de origen del curso, como siempre.
