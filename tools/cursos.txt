@@ -15,3 +15,4 @@ enfermero-residencia   /workspace/curso-prl-enfermero-residencia    enf
 barista                /workspace/curso-prl-barista                 bar
 limpieza-clumtel       /workspace/curso-prl-personal-limpieza      lim
 repartidor-paqueteria  /workspace/curso-prl-repartidor-paqueteria   rep
+transporte-alimentacion /workspace/curso-prl-transporte-alimentacion cta
