@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="Montserrat,system-ui,sans-serif">
+  <rect width="960" height="420" rx="18" fill="#fbf7f1"/>
+  <rect x="24" y="20" width="912" height="54" rx="12" fill="#06476b"/>
+  <text x="480" y="54" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">LIMPIEZA SEGURA EN LA CASA: MEZCLAS PROHIBIDAS Y CUSTODIA</text>
+  <rect x="24" y="92" width="444" height="304" rx="14" fill="#fff" stroke="#d9534f" stroke-width="2.5"/>
+  <rect x="24" y="92" width="444" height="42" rx="12" fill="#d9534f"/>
+  <text x="246" y="119" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">NUNCA MEZCLES PRODUCTOS</text>
+  <g transform="translate(46,154)">
+    <rect width="400" height="66" rx="10" fill="#fff5f5" stroke="#f1c0be"/>
+    <text x="16" y="27" fill="#a61c1c" font-size="15" font-weight="700">Lejía + Salfumán / Vinagre / Antical</text>
+    <text x="16" y="50" fill="#444" font-size="13.5">Libera gas cloro muy tóxico e irritante para vías respiratorias.</text>
+  </g>
+  <g transform="translate(46,232)">
+    <rect width="400" height="66" rx="10" fill="#fff5f5" stroke="#f1c0be"/>
+    <text x="16" y="27" fill="#a61c1c" font-size="15" font-weight="700">Lejía + Amoniaco</text>
+    <text x="16" y="50" fill="#444" font-size="13.5">Genera cloraminas tóxicas que dañan ojos y pulmones.</text>
+  </g>
+  <g transform="translate(46,310)">
+    <rect width="400" height="66" rx="10" fill="#fff8eb" stroke="#efd199"/>
+    <text x="16" y="27" fill="#8a5200" font-size="15" font-weight="700">Regla de oro</text>
+    <text x="16" y="50" fill="#444" font-size="13.5">Usa un solo producto cada vez, ventila y aclara con agua.</text>
+  </g>
+  <rect x="492" y="92" width="444" height="304" rx="14" fill="#fff" stroke="#2d7a5e" stroke-width="2.5"/>
+  <rect x="492" y="92" width="444" height="42" rx="12" fill="#2d7a5e"/>
+  <text x="714" y="119" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">ALMACENAMIENTO SEGURO EN LA CASA</text>
+  <g transform="translate(514,154)" fill="#243442" font-size="14">
+    <circle cx="14" cy="14" r="12" fill="#2d7a5e"/><text x="14" y="19" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+    <text x="36" y="19" font-weight="700">Armario cerrado con llave</text>
+    <text x="36" y="38" fill="#52606d" font-size="13">Fuera del alcance de menores y personas vulnerables.</text>
+    <circle cx="14" cy="76" r="12" fill="#2d7a5e"/><text x="14" y="81" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+    <text x="36" y="81" font-weight="700">Siempre en su envase original</text>
+    <text x="36" y="100" fill="#52606d" font-size="13">Jamás trasvasar a botellas de agua, zumo o refresco.</text>
+    <circle cx="14" cy="138" r="12" fill="#2d7a5e"/><text x="14" y="143" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+    <text x="36" y="143" font-weight="700">Separado de alimentos y medicación</text>
+    <text x="36" y="162" fill="#52606d" font-size="13">En zona exclusiva de limpieza, seca y ventilada.</text>
+    <circle cx="14" cy="200" r="12" fill="#2d7a5e"/><text x="14" y="205" text-anchor="middle" fill="#fff" font-weight="700">4</text>
+    <text x="36" y="205" font-weight="700">Etiqueta legible y tapón bien cerrado</text>
+    <text x="36" y="224" fill="#52606d" font-size="13">Retira cualquier envase sin etiqueta o deteriorado.</text>
+  </g>
+</svg>

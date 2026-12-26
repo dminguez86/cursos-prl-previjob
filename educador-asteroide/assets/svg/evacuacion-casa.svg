@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" font-family="Montserrat,system-ui,sans-serif">
+  <rect width="960" height="360" rx="18" fill="#fbf7f1"/>
+  <rect x="24" y="20" width="912" height="52" rx="12" fill="#06476b"/>
+  <text x="480" y="53" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">EVACUACIÓN EN CASA DE ACOGIDA ACOMPAÑANDO A PERSONAS VULNERABLES</text>
+  <g transform="translate(24,92)">
+    <rect width="212" height="240" rx="14" fill="#fff" stroke="#d9534f" stroke-width="2"/>
+    <circle cx="106" cy="44" r="24" fill="#d9534f"/><text x="106" y="52" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">1</text>
+    <text x="106" y="96" text-anchor="middle" fill="#a61c1c" font-size="15.5" font-weight="700">Alarma y 112</text>
+    <text x="106" y="126" text-anchor="middle" fill="#445" font-size="13">Da la voz de alarma</text>
+    <text x="106" y="146" text-anchor="middle" fill="#445" font-size="13">con calma y llama al 112.</text>
+    <text x="106" y="178" text-anchor="middle" fill="#445" font-size="13">Solo usa extintor ante</text>
+    <text x="106" y="198" text-anchor="middle" fill="#445" font-size="13">conato pequeño y seguro.</text>
+  </g>
+  <g transform="translate(256,92)">
+    <rect width="212" height="240" rx="14" fill="#fff" stroke="#06476b" stroke-width="2"/>
+    <circle cx="106" cy="44" r="24" fill="#06476b"/><text x="106" y="52" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">2</text>
+    <text x="106" y="96" text-anchor="middle" fill="#06476b" font-size="15.5" font-weight="700">Guía con serenidad</text>
+    <text x="106" y="126" text-anchor="middle" fill="#445" font-size="13">Acompaña a menores o</text>
+    <text x="106" y="146" text-anchor="middle" fill="#445" font-size="13">residentes bloqueados.</text>
+    <text x="106" y="178" text-anchor="middle" fill="#445" font-size="13">Órdenes cortas y claras.</text>
+    <text x="106" y="198" text-anchor="middle" fill="#445" font-size="13">Sin recoger pertenencias.</text>
+  </g>
+  <g transform="translate(488,92)">
+    <rect width="212" height="240" rx="14" fill="#fff" stroke="#c86d51" stroke-width="2"/>
+    <circle cx="106" cy="44" r="24" fill="#c86d51"/><text x="106" y="52" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">3</text>
+    <text x="106" y="96" text-anchor="middle" fill="#c86d51" font-size="15.5" font-weight="700">Salida segura</text>
+    <text x="106" y="126" text-anchor="middle" fill="#445" font-size="13">Usa escaleras, nunca</text>
+    <text x="106" y="146" text-anchor="middle" fill="#445" font-size="13">el ascensor. Si hay humo,</text>
+    <text x="106" y="178" text-anchor="middle" fill="#445" font-size="13">avanza agachado y cierra</text>
+    <text x="106" y="198" text-anchor="middle" fill="#445" font-size="13">puertas sin llave al salir.</text>
+  </g>
+  <g transform="translate(720,92)">
+    <rect width="216" height="240" rx="14" fill="#fff" stroke="#2d7a5e" stroke-width="2"/>
+    <circle cx="108" cy="44" r="24" fill="#2d7a5e"/><text x="108" y="52" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">4</text>
+    <text x="108" y="96" text-anchor="middle" fill="#2d7a5e" font-size="15.5" font-weight="700">Recuento exterior</text>
+    <text x="108" y="126" text-anchor="middle" fill="#445" font-size="13">Reúne a todo el grupo en</text>
+    <text x="108" y="146" text-anchor="middle" fill="#445" font-size="13">el punto de encuentro.</text>
+    <text x="108" y="178" text-anchor="middle" fill="#2d7a5e" font-size="13" font-weight="700">Haz recuento y no vuelvas</text>
+    <text x="108" y="198" text-anchor="middle" fill="#2d7a5e" font-size="13" font-weight="700">a entrar sin bomberos.</text>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" font-family="Montserrat,system-ui,sans-serif">
+  <rect width="960" height="360" rx="18" fill="#fbf7f1"/>
+  <rect x="24" y="20" width="912" height="52" rx="12" fill="#06476b"/>
+  <text x="480" y="53" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">ACTUACIÓN ANTE EXPOSICIÓN A SANGRE O FLUIDOS BIOLÓGICOS</text>
+  <g transform="translate(24,94)">
+    <rect width="212" height="238" rx="14" fill="#fff" stroke="#06476b" stroke-width="2"/>
+    <circle cx="106" cy="44" r="24" fill="#06476b"/><text x="106" y="52" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">1</text>
+    <text x="106" y="96" text-anchor="middle" fill="#06476b" font-size="16" font-weight="700">Protege antes</text>
+    <text x="106" y="124" text-anchor="middle" fill="#445" font-size="13">Usa guantes desechables</text>
+    <text x="106" y="144" text-anchor="middle" fill="#445" font-size="13">de nitrilo en toda cura</text>
+    <text x="106" y="164" text-anchor="middle" fill="#445" font-size="13">o limpieza de fluidos.</text>
+    <text x="106" y="196" text-anchor="middle" fill="#2d7a5e" font-size="12.5" font-weight="700">Cubre tus propias heridas</text>
+    <text x="106" y="214" text-anchor="middle" fill="#2d7a5e" font-size="12.5" font-weight="700">con apósito impermeable.</text>
+  </g>
+  <g transform="translate(256,94)">
+    <rect width="212" height="238" rx="14" fill="#fff" stroke="#2d7a5e" stroke-width="2"/>
+    <circle cx="106" cy="44" r="24" fill="#2d7a5e"/><text x="106" y="52" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">2</text>
+    <text x="106" y="96" text-anchor="middle" fill="#2d7a5e" font-size="16" font-weight="700">Lava de inmediato</text>
+    <text x="106" y="124" text-anchor="middle" fill="#445" font-size="13">Corte o pinchazo: agua</text>
+    <text x="106" y="144" text-anchor="middle" fill="#445" font-size="13">y jabón sin frotar fuerte</text>
+    <text x="106" y="164" text-anchor="middle" fill="#445" font-size="13">ni exprimir la herida.</text>
+    <text x="106" y="196" text-anchor="middle" fill="#445" font-size="13">Ojos/boca: enjuaga</text>
+    <text x="106" y="214" text-anchor="middle" fill="#445" font-size="13">con agua abundante.</text>
+  </g>
+  <g transform="translate(488,94)">
+    <rect width="212" height="238" rx="14" fill="#fff" stroke="#c86d51" stroke-width="2"/>
+    <circle cx="106" cy="44" r="24" fill="#c86d51"/><text x="106" y="52" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">3</text>
+    <text x="106" y="96" text-anchor="middle" fill="#c86d51" font-size="16" font-weight="700">Avisa y registra</text>
+    <text x="106" y="124" text-anchor="middle" fill="#445" font-size="13">Comunica el accidente</text>
+    <text x="106" y="144" text-anchor="middle" fill="#445" font-size="13">biológico cuanto antes</text>
+    <text x="106" y="164" text-anchor="middle" fill="#445" font-size="13">a coordinación.</text>
+    <text x="106" y="196" text-anchor="middle" fill="#445" font-size="13">Anota hora, tipo de</text>
+    <text x="106" y="214" text-anchor="middle" fill="#445" font-size="13">exposición y circunstancias.</text>
+  </g>
+  <g transform="translate(720,94)">
+    <rect width="216" height="238" rx="14" fill="#fff" stroke="#06476b" stroke-width="2"/>
+    <circle cx="108" cy="44" r="24" fill="#06476b"/><text x="108" y="52" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">4</text>
+    <text x="108" y="96" text-anchor="middle" fill="#06476b" font-size="16" font-weight="700">Valoración médica</text>
+    <text x="108" y="124" text-anchor="middle" fill="#445" font-size="13">Acude a urgencias /</text>
+    <text x="108" y="144" text-anchor="middle" fill="#445" font-size="13">mutua y seguimiento con</text>
+    <text x="108" y="164" text-anchor="middle" fill="#06476b" font-size="13.5" font-weight="700">el médico del trabajo.</text>
+    <text x="108" y="196" text-anchor="middle" fill="#445" font-size="13">Valorará profilaxis y</text>
+    <text x="108" y="214" text-anchor="middle" fill="#445" font-size="13">vacunación pertinente.</text>
+  </g>
+</svg>

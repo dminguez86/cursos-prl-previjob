@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" font-family="Montserrat,system-ui,sans-serif">
+  <rect width="960" height="350" rx="18" fill="#fbf7f1"/>
+  <rect x="24" y="20" width="912" height="52" rx="12" fill="#06476b"/>
+  <text x="480" y="53" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">PREVENCIÓN DEL ACOSO: CÓMO RECONOCERLO Y CÓMO ACTUAR</text>
+  <rect x="24" y="92" width="444" height="232" rx="14" fill="#fff" stroke="#06476b" stroke-width="2"/>
+  <rect x="24" y="92" width="444" height="40" rx="12" fill="#06476b"/>
+  <text x="246" y="118" text-anchor="middle" fill="#fff" font-size="15.5" font-weight="700">CONFLICTO PUNTUAL vs. ACOSO</text>
+  <text x="44" y="162" fill="#2d7a5e" font-size="14" font-weight="700">Conflicto laboral puntual:</text>
+  <text x="44" y="184" fill="#445" font-size="13">Desacuerdo concreto de criterio u organización que</text>
+  <text x="44" y="202" fill="#445" font-size="13">se aborda con diálogo y respeto mutuo.</text>
+  <text x="44" y="240" fill="#a61c1c" font-size="14" font-weight="700">Acoso laboral, sexual o por razón de sexo:</text>
+  <text x="44" y="262" fill="#445" font-size="13">Conducta hostil, humillante o no deseada que atenta</text>
+  <text x="44" y="280" fill="#445" font-size="13">contra la dignidad (en el acoso sexual basta un solo</text>
+  <text x="44" y="298" fill="#445" font-size="13">episodio grave para ser inadmisible).</text>
+  <rect x="492" y="92" width="444" height="232" rx="14" fill="#fff" stroke="#2d7a5e" stroke-width="2"/>
+  <rect x="492" y="92" width="444" height="40" rx="12" fill="#2d7a5e"/>
+  <text x="714" y="118" text-anchor="middle" fill="#fff" font-size="15.5" font-weight="700">PROTOCOLO INTERNO CONFIDENCIAL</text>
+  <text x="512" y="162" fill="#243442" font-size="13.5" font-weight="700">1. Comunica por el canal interno confidencial</text>
+  <text x="526" y="182" fill="#52606d" font-size="13">Garantía de reserva, agilidad y cero represalias.</text>
+  <text x="512" y="216" fill="#243442" font-size="13.5" font-weight="700">2. Conserva evidencias y fechas</text>
+  <text x="526" y="236" fill="#52606d" font-size="13">Mensajes, correos, testigos o hechos concretos.</text>
+  <text x="512" y="270" fill="#243442" font-size="13.5" font-weight="700">3. Apoyo sanitario si afecta a tu salud</text>
+  <text x="526" y="290" fill="#52606d" font-size="13">Puedes acudir confidencialmente al médico del trabajo.</text>
+</svg>

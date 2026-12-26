@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" font-family="Montserrat,system-ui,sans-serif">
+  <rect width="960" height="340" rx="18" fill="#fbf7f1"/>
+  <rect x="24" y="20" width="912" height="52" rx="12" fill="#06476b"/>
+  <text x="480" y="53" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">CONFORT AMBIENTAL EN LA CASA: TEMPERATURA, LUZ Y RUIDO</text>
+  <g transform="translate(24,90)">
+    <rect width="290" height="224" rx="14" fill="#fff" stroke="#06476b" stroke-width="2"/>
+    <text x="145" y="38" text-anchor="middle" fill="#06476b" font-size="17" font-weight="700">🌡️ Confort térmico</text>
+    <text x="20" y="72" fill="#334" font-size="13.5">• Ambiente confortable todo el año</text>
+    <text x="30" y="92" fill="#556" font-size="13">(referencia 17–27 °C sedentario).</text>
+    <text x="20" y="124" fill="#334" font-size="13.5">• Ventilación natural diaria para</text>
+    <text x="30" y="144" fill="#556" font-size="13">renovar el aire en zonas comunes.</text>
+    <text x="20" y="176" fill="#334" font-size="13.5">• Evita corrientes directas y</text>
+    <text x="30" y="196" fill="#556" font-size="13">cambios bruscos de temperatura.</text>
+  </g>
+  <g transform="translate(335,90)">
+    <rect width="290" height="224" rx="14" fill="#fff" stroke="#2d7a5e" stroke-width="2"/>
+    <text x="145" y="38" text-anchor="middle" fill="#2d7a5e" font-size="17" font-weight="700">💡 Iluminación segura</text>
+    <text x="20" y="72" fill="#334" font-size="13.5">• Luz uniforme y suficiente en</text>
+    <text x="30" y="92" fill="#556" font-size="13">pasillos, escaleras y entradas.</text>
+    <text x="20" y="124" fill="#334" font-size="13.5">• Cortinas o estores para evitar</text>
+    <text x="30" y="144" fill="#556" font-size="13">reflejos y deslumbramientos.</text>
+    <text x="20" y="176" fill="#334" font-size="13.5">• Comunica de inmediato bombillas</text>
+    <text x="30" y="196" fill="#556" font-size="13">fundidas o parpadeos.</text>
+  </g>
+  <g transform="translate(646,90)">
+    <rect width="290" height="224" rx="14" fill="#fff" stroke="#c86d51" stroke-width="2"/>
+    <text x="145" y="38" text-anchor="middle" fill="#c86d51" font-size="17" font-weight="700">🔇 Gestión del ruido</text>
+    <text x="20" y="72" fill="#334" font-size="13.5">• El ruido continuo aumenta la</text>
+    <text x="30" y="92" fill="#556" font-size="13">fatiga mental y la irritabilidad.</text>
+    <text x="20" y="124" fill="#334" font-size="13.5">• Promueve horarios de calma y</text>
+    <text x="30" y="144" fill="#556" font-size="13">volumen moderado en salones.</text>
+    <text x="20" y="176" fill="#334" font-size="13.5">• Espacios tranquilos para</text>
+    <text x="30" y="196" fill="#556" font-size="13">entrevistas, estudio y descanso.</text>
+  </g>
+</svg>

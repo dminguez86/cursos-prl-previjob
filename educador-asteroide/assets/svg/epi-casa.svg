@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" font-family="Montserrat,system-ui,sans-serif">
+  <rect width="960" height="360" rx="18" fill="#fbf7f1"/>
+  <rect x="24" y="20" width="912" height="52" rx="12" fill="#06476b"/>
+  <text x="480" y="53" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">EPI BÁSICOS DEL PUESTO DE EDUCADOR/A EN CASA DE ACOGIDA</text>
+  <g transform="translate(24,92)">
+    <rect width="212" height="240" rx="14" fill="#fff" stroke="#06476b" stroke-width="2"/>
+    <text x="106" y="42" text-anchor="middle" font-size="34">🧤</text>
+    <text x="106" y="76" text-anchor="middle" fill="#06476b" font-size="15.5" font-weight="700">Guantes de nitrilo</text>
+    <text x="106" y="102" text-anchor="middle" fill="#2d7a5e" font-size="12.5" font-weight="700">Desechables · Riesgo biológico</text>
+    <text x="106" y="136" text-anchor="middle" fill="#445" font-size="13">Para curas básicas,</text>
+    <text x="106" y="156" text-anchor="middle" fill="#445" font-size="13">sangre o fluidos.</text>
+    <text x="106" y="186" text-anchor="middle" fill="#445" font-size="13">Un solo uso; lavar</text>
+    <text x="106" y="206" text-anchor="middle" fill="#445" font-size="13">manos al retirarlos.</text>
+  </g>
+  <g transform="translate(256,92)">
+    <rect width="212" height="240" rx="14" fill="#fff" stroke="#2d7a5e" stroke-width="2"/>
+    <text x="106" y="42" text-anchor="middle" font-size="34">🧽</text>
+    <text x="106" y="76" text-anchor="middle" fill="#2d7a5e" font-size="15.5" font-weight="700">Guantes domésticos</text>
+    <text x="106" y="102" text-anchor="middle" fill="#06476b" font-size="12.5" font-weight="700">Limpieza y químicos</text>
+    <text x="106" y="136" text-anchor="middle" fill="#445" font-size="13">Protegen la piel frente</text>
+    <text x="106" y="156" text-anchor="middle" fill="#445" font-size="13">a detergentes y lejía.</text>
+    <text x="106" y="186" text-anchor="middle" fill="#445" font-size="13">Aclarar, secar y cambiar</text>
+    <text x="106" y="206" text-anchor="middle" fill="#445" font-size="13">si tienen grietas.</text>
+  </g>
+  <g transform="translate(488,92)">
+    <rect width="212" height="240" rx="14" fill="#fff" stroke="#c86d51" stroke-width="2"/>
+    <text x="106" y="42" text-anchor="middle" font-size="34">🔥</text>
+    <text x="106" y="76" text-anchor="middle" fill="#c86d51" font-size="15.5" font-weight="700">Manoplas térmicas</text>
+    <text x="106" y="102" text-anchor="middle" fill="#8a5200" font-size="12.5" font-weight="700">Cocina y horno</text>
+    <text x="106" y="136" text-anchor="middle" fill="#445" font-size="13">Usar siempre secas al</text>
+    <text x="106" y="156" text-anchor="middle" fill="#445" font-size="13">sacar bandejas u ollas.</text>
+    <text x="106" y="186" text-anchor="middle" fill="#445" font-size="13">Si están húmedas</text>
+    <text x="106" y="206" text-anchor="middle" fill="#445" font-size="13">transmiten el calor.</text>
+  </g>
+  <g transform="translate(720,92)">
+    <rect width="216" height="240" rx="14" fill="#fff" stroke="#06476b" stroke-width="2"/>
+    <text x="108" y="42" text-anchor="middle" font-size="34">👟</text>
+    <text x="108" y="76" text-anchor="middle" fill="#06476b" font-size="15.5" font-weight="700">Calzado adecuado</text>
+    <text x="108" y="102" text-anchor="middle" fill="#2d7a5e" font-size="12.5" font-weight="700">Cerrado y antideslizante</text>
+    <text x="108" y="136" text-anchor="middle" fill="#445" font-size="13">Sujeto al pie, suela con</text>
+    <text x="108" y="156" text-anchor="middle" fill="#445" font-size="13">buen agarre en cocina,</text>
+    <text x="108" y="186" text-anchor="middle" fill="#445" font-size="13">baños y escaleras.</text>
+    <text x="108" y="206" text-anchor="middle" fill="#445" font-size="13">Evita chanclas o tacón.</text>
+  </g>
+</svg>

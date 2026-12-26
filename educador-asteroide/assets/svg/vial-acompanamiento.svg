@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" font-family="Montserrat,system-ui,sans-serif">
+  <rect width="960" height="360" rx="18" fill="#fbf7f1"/>
+  <rect x="24" y="20" width="912" height="52" rx="12" fill="#06476b"/>
+  <text x="480" y="53" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">ACOMPAÑAMIENTOS EXTERNOS: SEGURIDAD PEATONAL Y EN APARCAMIENTOS</text>
+  <g transform="translate(24,92)">
+    <rect width="290" height="240" rx="14" fill="#fff" stroke="#06476b" stroke-width="2"/>
+    <rect width="290" height="40" rx="12" fill="#06476b"/>
+    <text x="145" y="26" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">EN LA ACERA Y CRUCES</text>
+    <text x="20" y="72" fill="#243442" font-size="13.5">• Camina por el lado exterior</text>
+    <text x="30" y="92" fill="#52606d" font-size="13">(entre la calzada y el menor).</text>
+    <text x="20" y="124" fill="#243442" font-size="13.5">• Cruza siempre por pasos</text>
+    <text x="30" y="144" fill="#52606d" font-size="13">señalizados y semáforo en verde.</text>
+    <text x="20" y="176" fill="#243442" font-size="13.5">• Contacto visual con conductores</text>
+    <text x="30" y="196" fill="#52606d" font-size="13">antes de iniciar el cruce.</text>
+    <text x="20" y="224" fill="#2d7a5e" font-size="13" font-weight="700">Sin prisas ni uso del móvil al cruzar.</text>
+  </g>
+  <g transform="translate(335,92)">
+    <rect width="290" height="240" rx="14" fill="#fff" stroke="#2d7a5e" stroke-width="2"/>
+    <rect width="290" height="40" rx="12" fill="#2d7a5e"/>
+    <text x="145" y="26" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">EN APARCAMIENTOS</text>
+    <text x="20" y="72" fill="#243442" font-size="13.5">• Usa los pasillos peatonales</text>
+    <text x="30" y="92" fill="#52606d" font-size="13">y evita caminar detrás de coches.</text>
+    <text x="20" y="124" fill="#243442" font-size="13.5">• Atento a luces de marcha atrás</text>
+    <text x="30" y="144" fill="#52606d" font-size="13">y vehículos eléctricos silenciosos.</text>
+    <text x="20" y="176" fill="#243442" font-size="13.5">• Sube y baja del vehículo</text>
+    <text x="30" y="196" fill="#52606d" font-size="13">siempre por el lado de la acera.</text>
+    <text x="20" y="224" fill="#2d7a5e" font-size="13" font-weight="700">Asegura puertas y cinturones.</text>
+  </g>
+  <g transform="translate(646,92)">
+    <rect width="290" height="240" rx="14" fill="#fff" stroke="#c86d51" stroke-width="2"/>
+    <rect width="290" height="40" rx="12" fill="#c86d51"/>
+    <text x="145" y="26" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">ANTES DE SALIR</text>
+    <text x="20" y="72" fill="#243442" font-size="13.5">• Planifica ruta y tiempo</text>
+    <text x="30" y="92" fill="#52606d" font-size="13">con margen para no correr.</text>
+    <text x="20" y="124" fill="#243442" font-size="13.5">• Lleva teléfono con batería</text>
+    <text x="30" y="144" fill="#52606d" font-size="13">y contacto directo del centro.</text>
+    <text x="20" y="176" fill="#243442" font-size="13.5">• Si surge tensión en la calle,</text>
+    <text x="30" y="196" fill="#52606d" font-size="13">busca un lugar tranquilo y seguro.</text>
+    <text x="20" y="224" fill="#c86d51" font-size="13" font-weight="700">Avisa al centro de cualquier cambio.</text>
+  </g>
+</svg>
