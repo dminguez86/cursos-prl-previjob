@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><script>if(!location.pathname.endsWith("/"))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curso PRL · Educador/a en casa de acogida · Associació Asteroide B-612</title>
@@ -3158,7 +3158,7 @@ const M11={
 
 const MODS=[M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11];
 
-window.__COURSE_BUILD__="20261226215632";
+window.__COURSE_BUILD__="20261227061817";
 (function(){try{const B=window.__COURSE_BUILD__,k="prl_ast_build";const o=localStorage.getItem(k);localStorage.setItem(k,B);if(o&&o!==B&&!sessionStorage.getItem("rl_"+B)){sessionStorage.setItem("rl_"+B,"1");location.reload()}}catch(e){}})();
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_ast_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
 const EMPRESA="ASSOCIACIÓ ASTEROIDE B-612";
@@ -3167,7 +3167,7 @@ const SK="curso-prl-ast-session",TK="curso-prl-ast-theme",RK_="curso-prl-ast-rec
 const API="https://curso-prl-taf-api.onrender.com";
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let REV=false;const REVH="184a19836484a54e39026ba1f4706de437705ee726b8211de5a091ddaca57beb";
+let REV=false;const REVH="76b028335a9027711cf50e6c94bd118c50d2b5ad8f7065d3e4bb5218708183ae";
 let U=null,TOKEN=null,st={done:{},scores:{}},syncT=null,syncing=false,ver=0,again=false;
 async function api(p,o={}){const r=await fetch(API+p,{...o,headers:{"Content-Type":"application/json","X-Course":"ast",...(TOKEN?{Authorization:"Bearer "+TOKEN}:{})}});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,j}}
 function syncState(s){const el=document.getElementById("sync");if(!el)return;el.dataset.s=s;el.textContent={ok:"☁️ Sincronizado",wait:"⏳ Guardando…",off:"📴 Sin conexión · guardado en este dispositivo",err:"⚠️ Pendiente de sincronizar"}[s]||"";}
