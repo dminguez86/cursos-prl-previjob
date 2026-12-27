@@ -18,3 +18,4 @@ repartidor-paqueteria  /workspace/curso-prl-repartidor-paqueteria   rep
 transporte-alimentacion /workspace/curso-prl-transporte-alimentacion cta
 productos-quimicos     /workspace/curso-prl-productos-quimicos      qui
 educador-asteroide     /workspace/curso-prl-educador-asteroide     ast
+derecho-responsabilidades-prl /workspace/curso-prl-derecho-responsabilidades der

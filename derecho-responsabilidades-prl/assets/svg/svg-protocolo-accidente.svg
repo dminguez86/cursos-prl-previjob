@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="Protocolo de actuación del técnico de prevención ante un accidente de trabajo">
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#06476b"/>
+    </marker>
+    <style>
+      .t{font-family:Montserrat,Segoe UI,Arial,sans-serif;fill:#1d2b36}
+      .w{font-family:Montserrat,Segoe UI,Arial,sans-serif;fill:#ffffff}
+      .m{font-family:Montserrat,Segoe UI,Arial,sans-serif;fill:#4a5a68}
+    </style>
+  </defs>
+  <rect width="960" height="300" rx="14" fill="#f7fafc" stroke="#d6e4ec" stroke-width="2"/>
+  <rect width="960" height="46" rx="12" fill="#06476b"/>
+  <rect y="34" width="960" height="12" fill="#06476b"/>
+  <text x="480" y="29" text-anchor="middle" class="w" font-size="16" font-weight="700">ACTUACIÓN DEL TÉCNICO PRL ANTE UN ACCIDENTE DE TRABAJO</text>
+
+  <!-- 5 Boxes -->
+  <g transform="translate(18,70)">
+    <rect width="168" height="148" rx="10" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
+    <circle cx="84" cy="24" r="14" fill="#c62828"/><text x="84" y="29" text-anchor="middle" class="w" font-size="13" font-weight="700">1</text>
+    <text x="84" y="56" text-anchor="middle" class="t" font-size="12" font-weight="700">Auxilio y</text>
+    <text x="84" y="72" text-anchor="middle" class="t" font-size="12" font-weight="700">aseguramiento</text>
+    <text x="84" y="96" text-anchor="middle" class="m" font-size="10.5">112 / Mutua</text>
+    <text x="84" y="112" text-anchor="middle" class="m" font-size="10.5">Evitar nuevos daños</text>
+    <text x="84" y="128" text-anchor="middle" class="m" font-size="10.5">Sin alterar la escena</text>
+  </g>
+  <line x1="186" y1="144" x2="206" y2="144" stroke="#06476b" stroke-width="2" marker-end="url(#a3)"/>
+
+  <g transform="translate(208,70)">
+    <rect width="168" height="148" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <circle cx="84" cy="24" r="14" fill="#b45309"/><text x="84" y="29" text-anchor="middle" class="w" font-size="13" font-weight="700">2</text>
+    <text x="84" y="56" text-anchor="middle" class="t" font-size="12" font-weight="700">Preservar</text>
+    <text x="84" y="72" text-anchor="middle" class="t" font-size="12" font-weight="700">evidencias</text>
+    <text x="84" y="96" text-anchor="middle" class="m" font-size="10.5">Fotos con fecha</text>
+    <text x="84" y="112" text-anchor="middle" class="m" font-size="10.5">Testigos directos</text>
+    <text x="84" y="128" text-anchor="middle" class="m" font-size="10.5">Equipos, EPI, CAE</text>
+  </g>
+  <line x1="376" y1="144" x2="396" y2="144" stroke="#06476b" stroke-width="2" marker-end="url(#a3)"/>
+
+  <g transform="translate(398,70)">
+    <rect width="168" height="148" rx="10" fill="#ffffff" stroke="#0277ab" stroke-width="2"/>
+    <circle cx="84" cy="24" r="14" fill="#0277ab"/><text x="84" y="29" text-anchor="middle" class="w" font-size="13" font-weight="700">3</text>
+    <text x="84" y="56" text-anchor="middle" class="t" font-size="12" font-weight="700">Notificación</text>
+    <text x="84" y="72" text-anchor="middle" class="t" font-size="12" font-weight="700">Delt@ / CoNta</text>
+    <text x="84" y="96" text-anchor="middle" class="t" font-size="10.5" font-weight="700">24 h: grave/mortal/&gt;4</text>
+    <text x="84" y="112" text-anchor="middle" class="m" font-size="10.5">5 días hábiles: baja</text>
+    <text x="84" y="128" text-anchor="middle" class="m" font-size="10.5">Sin baja: mes sig.</text>
+  </g>
+  <line x1="566" y1="144" x2="586" y2="144" stroke="#06476b" stroke-width="2" marker-end="url(#a3)"/>
+
+  <g transform="translate(588,70)">
+    <rect width="168" height="148" rx="10" fill="#ffffff" stroke="#128a3c" stroke-width="2"/>
+    <circle cx="84" cy="24" r="14" fill="#128a3c"/><text x="84" y="29" text-anchor="middle" class="w" font-size="13" font-weight="700">4</text>
+    <text x="84" y="56" text-anchor="middle" class="t" font-size="12" font-weight="700">Investigación</text>
+    <text x="84" y="72" text-anchor="middle" class="t" font-size="12" font-weight="700">art. 16.3 LPRL</text>
+    <text x="84" y="96" text-anchor="middle" class="m" font-size="10.5">Hechos objetivos</text>
+    <text x="84" y="112" text-anchor="middle" class="m" font-size="10.5">Causas raíz (sin</text>
+    <text x="84" y="128" text-anchor="middle" class="m" font-size="10.5">juicios de culpa)</text>
+  </g>
+  <line x1="756" y1="144" x2="776" y2="144" stroke="#06476b" stroke-width="2" marker-end="url(#a3)"/>
+
+  <g transform="translate(778,70)">
+    <rect width="164" height="148" rx="10" fill="#ffffff" stroke="#06476b" stroke-width="2"/>
+    <circle cx="82" cy="24" r="14" fill="#06476b"/><text x="82" y="29" text-anchor="middle" class="w" font-size="13" font-weight="700">5</text>
+    <text x="82" y="56" text-anchor="middle" class="t" font-size="12" font-weight="700">ITSS y vía</text>
+    <text x="82" y="72" text-anchor="middle" class="t" font-size="12" font-weight="700">judicial</text>
+    <text x="82" y="96" text-anchor="middle" class="m" font-size="10.5">Dossier documental</text>
+    <text x="82" y="112" text-anchor="middle" class="m" font-size="10.5">Testigo vs investigado</text>
+    <text x="82" y="128" text-anchor="middle" class="m" font-size="10.5">Asistencia letrada</text>
+  </g>
+
+  <rect x="18" y="236" width="924" height="44" rx="8" fill="#e6f2f8"/>
+  <text x="480" y="263" text-anchor="middle" class="t" font-size="12" font-weight="700">Regla de oro del técnico: describir hechos verificables y causas técnicas, nunca atribuir culpas jurídicas ni fabricar documentos a posteriori.</text>
+</svg>

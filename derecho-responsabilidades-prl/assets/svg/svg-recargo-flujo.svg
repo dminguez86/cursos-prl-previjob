@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" role="img" aria-label="Funcionamiento del recargo de prestaciones de la Seguridad Social según el artículo 164 TRLGSS">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .t{font-family:Montserrat,Segoe UI,Arial,sans-serif;fill:#1d2b36}
+      .w{font-family:Montserrat,Segoe UI,Arial,sans-serif;fill:#ffffff}
+      .m{font-family:Montserrat,Segoe UI,Arial,sans-serif;fill:#4a5a68}
+    </style>
+  </defs>
+  <rect width="960" height="310" rx="14" fill="#fffdf9" stroke="#e5c89f" stroke-width="2"/>
+  <rect width="960" height="46" rx="12" fill="#b45309"/>
+  <rect y="34" width="960" height="12" fill="#b45309"/>
+  <text x="480" y="29" text-anchor="middle" class="w" font-size="16" font-weight="700">RECARGO DE PRESTACIONES DE LA SEGURIDAD SOCIAL (Art. 164 TRLGSS)</text>
+
+  <!-- 4 Steps -->
+  <rect x="24" y="72" width="205" height="126" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="126" y="96" text-anchor="middle" class="t" font-size="12.5" font-weight="700">1. Requisitos</text>
+  <text x="126" y="118" text-anchor="middle" class="m" font-size="11">• AT o EP con prestación</text>
+  <text x="126" y="136" text-anchor="middle" class="m" font-size="11">• Infracción de medidas</text>
+  <text x="126" y="152" text-anchor="middle" class="m" font-size="11">  de seguridad y salud</text>
+  <text x="126" y="170" text-anchor="middle" class="m" font-size="11">• Relación de causalidad</text>
+
+  <line x1="229" y1="135" x2="257" y2="135" stroke="#b45309" stroke-width="2.5" marker-end="url(#a2)"/>
+
+  <rect x="260" y="72" width="205" height="126" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="362" y="96" text-anchor="middle" class="t" font-size="12.5" font-weight="700">2. Propuesta ITSS</text>
+  <text x="362" y="118" text-anchor="middle" class="m" font-size="11">Informe-propuesta</text>
+  <text x="362" y="136" text-anchor="middle" class="m" font-size="11">motivado fijando el</text>
+  <text x="362" y="156" text-anchor="middle" class="t" font-size="15" font-weight="700">30 % – 50 %</text>
+  <text x="362" y="176" text-anchor="middle" class="m" font-size="11">según gravedad de la falta</text>
+
+  <line x1="465" y1="135" x2="493" y2="135" stroke="#b45309" stroke-width="2.5" marker-end="url(#a2)"/>
+
+  <rect x="496" y="72" width="205" height="126" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="598" y="96" text-anchor="middle" class="t" font-size="12.5" font-weight="700">3. Resolución INSS</text>
+  <text x="598" y="118" text-anchor="middle" class="m" font-size="11">Trámite de audiencia</text>
+  <text x="598" y="136" text-anchor="middle" class="m" font-size="11">y resolución ejecutiva</text>
+  <text x="598" y="154" text-anchor="middle" class="m" font-size="11">(impugnable en</text>
+  <text x="598" y="170" text-anchor="middle" class="m" font-size="11">Juzgado de lo Social)</text>
+
+  <line x1="701" y1="135" x2="729" y2="135" stroke="#b45309" stroke-width="2.5" marker-end="url(#a2)"/>
+
+  <rect x="732" y="72" width="204" height="126" rx="10" fill="#fef2f2" stroke="#c62828" stroke-width="2"/>
+  <text x="834" y="96" text-anchor="middle" class="t" font-size="12.5" font-weight="700">4. Cobro TGSS</text>
+  <text x="834" y="118" text-anchor="middle" class="m" font-size="11">Capitalización íntegra</text>
+  <text x="834" y="136" text-anchor="middle" class="m" font-size="11">en pensiones (IP, viudedad)</text>
+  <text x="834" y="156" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#c62828">PAGA LA EMPRESA</text>
+  <text x="834" y="174" text-anchor="middle" class="m" font-size="10.5">Prohibido asegurarlo (164.2)</text>
+
+  <!-- 3 Bottom Pills -->
+  <rect x="24" y="224" width="290" height="62" rx="10" fill="#fef2f2" stroke="#c62828" stroke-width="1.5"/>
+  <text x="169" y="248" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#c62828">INASEGURABLE (Art. 164.2)</text>
+  <text x="169" y="268" text-anchor="middle" class="m" font-size="11">Nulo cualquier seguro o pacto de cesión</text>
+
+  <rect x="335" y="224" width="290" height="62" rx="10" fill="#eef6fb" stroke="#0277ab" stroke-width="1.5"/>
+  <text x="480" y="248" text-anchor="middle" class="t" font-size="12" font-weight="700">COMPATIBILIDAD TOTAL (164.3)</text>
+  <text x="480" y="268" text-anchor="middle" class="m" font-size="11">Se suma a multas, RC y condena penal</text>
+
+  <rect x="646" y="224" width="290" height="62" rx="10" fill="#f0fdf4" stroke="#128a3c" stroke-width="1.5"/>
+  <text x="791" y="248" text-anchor="middle" class="t" font-size="12" font-weight="700">PRESCRIPCIÓN Y SUCESIÓN</text>
+  <text x="791" y="268" text-anchor="middle" class="m" font-size="11">5 años · Se transmite en sucesión (TS)</text>
+</svg>

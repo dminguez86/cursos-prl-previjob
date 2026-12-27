@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-label="Cuantías vigentes de sanciones en PRL según el artículo 40.2 TRLISOS">
+  <defs>
+    <style>
+      .t{font-family:Montserrat,Segoe UI,Arial,sans-serif;fill:#1d2b36}
+      .w{font-family:Montserrat,Segoe UI,Arial,sans-serif;fill:#ffffff}
+      .m{font-family:Montserrat,Segoe UI,Arial,sans-serif;fill:#4a5a68}
+    </style>
+  </defs>
+  <rect width="960" height="360" rx="14" fill="#f7fafc" stroke="#d6e4ec" stroke-width="2"/>
+  <rect width="960" height="48" rx="12" fill="#06476b"/>
+  <rect y="36" width="960" height="12" fill="#06476b"/>
+  <text x="480" y="30" text-anchor="middle" class="w" font-size="17" font-weight="700">CUANTÍAS SANCIONADORAS VIGENTES EN PRL (Art. 40.2 TRLISOS · Ley 10/2021)</text>
+
+  <!-- Leves -->
+  <g transform="translate(26,68)">
+    <rect width="290" height="266" rx="12" fill="#ffffff" stroke="#0277ab" stroke-width="2"/>
+    <rect width="290" height="46" rx="10" fill="#0277ab"/>
+    <text x="145" y="24" text-anchor="middle" class="w" font-size="15" font-weight="700">INFRACCIONES LEVES</text>
+    <text x="145" y="40" text-anchor="middle" class="w" font-size="11" opacity="0.9">Art. 11 · Prescripción: 1 año</text>
+
+    <rect x="18" y="64" width="254" height="46" rx="8" fill="#eef6fb"/>
+    <text x="30" y="84" class="m" font-size="11" font-weight="700">GRADO MÍNIMO</text>
+    <text x="260" y="96" text-anchor="end" class="t" font-size="16" font-weight="700">45 € – 485 €</text>
+
+    <rect x="18" y="122" width="254" height="46" rx="8" fill="#dcedf8"/>
+    <text x="30" y="142" class="m" font-size="11" font-weight="700">GRADO MEDIO</text>
+    <text x="260" y="154" text-anchor="end" class="t" font-size="16" font-weight="700">486 € – 975 €</text>
+
+    <rect x="18" y="180" width="254" height="46" rx="8" fill="#c3e1f4"/>
+    <text x="30" y="200" class="m" font-size="11" font-weight="700">GRADO MÁXIMO</text>
+    <text x="260" y="212" text-anchor="end" class="t" font-size="16" font-weight="700">976 € – 2.450 €</text>
+
+    <text x="145" y="249" text-anchor="middle" class="m" font-size="11">Ej.: falta de limpieza sin riesgo grave</text>
+  </g>
+
+  <!-- Graves -->
+  <g transform="translate(335,68)">
+    <rect width="290" height="266" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <rect width="290" height="46" rx="10" fill="#b45309"/>
+    <text x="145" y="24" text-anchor="middle" class="w" font-size="15" font-weight="700">INFRACCIONES GRAVES</text>
+    <text x="145" y="40" text-anchor="middle" class="w" font-size="11" opacity="0.9">Art. 12 · Prescripción: 3 años</text>
+
+    <rect x="18" y="64" width="254" height="46" rx="8" fill="#fff8eb"/>
+    <text x="30" y="84" class="m" font-size="11" font-weight="700">GRADO MÍNIMO</text>
+    <text x="260" y="96" text-anchor="end" class="t" font-size="16" font-weight="700">2.451 € – 9.830 €</text>
+
+    <rect x="18" y="122" width="254" height="46" rx="8" fill="#feebc8"/>
+    <text x="30" y="142" class="m" font-size="11" font-weight="700">GRADO MEDIO</text>
+    <text x="260" y="154" text-anchor="end" class="t" font-size="16" font-weight="700">9.831 € – 24.585 €</text>
+
+    <rect x="18" y="180" width="254" height="46" rx="8" fill="#fbd38d"/>
+    <text x="30" y="200" class="m" font-size="11" font-weight="700">GRADO MÁXIMO</text>
+    <text x="260" y="212" text-anchor="end" class="t" font-size="16" font-weight="700">24.586 € – 49.180 €</text>
+
+    <text x="145" y="249" text-anchor="middle" class="m" font-size="11">Ej.: sin evaluación, formación o investigación</text>
+  </g>
+
+  <!-- Muy graves -->
+  <g transform="translate(644,68)">
+    <rect width="290" height="266" rx="12" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
+    <rect width="290" height="46" rx="10" fill="#c62828"/>
+    <text x="145" y="24" text-anchor="middle" class="w" font-size="15" font-weight="700">INFRACCIONES MUY GRAVES</text>
+    <text x="145" y="40" text-anchor="middle" class="w" font-size="11" opacity="0.9">Art. 13 · Prescripción: 5 años · Públicas</text>
+
+    <rect x="18" y="64" width="254" height="46" rx="8" fill="#fef2f2"/>
+    <text x="30" y="84" class="m" font-size="11" font-weight="700">GRADO MÍNIMO</text>
+    <text x="260" y="96" text-anchor="end" class="t" font-size="15.5" font-weight="700">49.181 € – 196.745 €</text>
+
+    <rect x="18" y="122" width="254" height="46" rx="8" fill="#fee2e2"/>
+    <text x="30" y="142" class="m" font-size="11" font-weight="700">GRADO MEDIO</text>
+    <text x="260" y="154" text-anchor="end" class="t" font-size="15.5" font-weight="700">196.746 € – 491.865 €</text>
+
+    <rect x="18" y="180" width="254" height="46" rx="8" fill="#fecaca"/>
+    <text x="30" y="200" class="m" font-size="11" font-weight="700">GRADO MÁXIMO</text>
+    <text x="260" y="212" text-anchor="end" class="t" font-size="15.5" font-weight="700">491.866 € – 983.736 €</text>
+
+    <text x="145" y="249" text-anchor="middle" class="m" font-size="11">Ej.: incumplir paralización, riesgo inminente</text>
+  </g>
+</svg>

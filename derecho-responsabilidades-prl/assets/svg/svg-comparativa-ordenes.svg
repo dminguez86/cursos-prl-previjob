@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="Tabla comparativa entre Derecho Administrativo, Civil, Penal y Recargo de Prestaciones">
+  <defs>
+    <style>
+      .t{font-family:Montserrat,Segoe UI,Arial,sans-serif;fill:#1d2b36}
+      .w{font-family:Montserrat,Segoe UI,Arial,sans-serif;fill:#ffffff}
+      .b{font-family:Montserrat,Segoe UI,Arial,sans-serif;fill:#06476b;font-weight:700}
+    </style>
+  </defs>
+  <rect width="960" height="430" rx="14" fill="#ffffff" stroke="#d6e4ec" stroke-width="2"/>
+  <rect width="960" height="48" rx="12" fill="#06476b"/>
+  <rect y="36" width="960" height="12" fill="#06476b"/>
+  <text x="480" y="30" text-anchor="middle" class="w" font-size="17" font-weight="700">COMPARATIVA: ADMINISTRATIVA · CIVIL · PENAL · RECARGO SS</text>
+
+  <!-- Column headers -->
+  <rect x="0" y="48" width="160" height="38" fill="#e6f2f8"/>
+  <rect x="160" y="48" width="200" height="38" fill="#0277ab"/>
+  <rect x="360" y="48" width="200" height="38" fill="#128a3c"/>
+  <rect x="560" y="48" width="200" height="38" fill="#c62828"/>
+  <rect x="760" y="48" width="200" height="38" fill="#b45309"/>
+  <text x="80" y="72" text-anchor="middle" class="b" font-size="12.5">CRITERIO</text>
+  <text x="260" y="72" text-anchor="middle" class="w" font-size="12.5" font-weight="700">ADMINISTRATIVA</text>
+  <text x="460" y="72" text-anchor="middle" class="w" font-size="12.5" font-weight="700">CIVIL (DAÑOS)</text>
+  <text x="660" y="72" text-anchor="middle" class="w" font-size="12.5" font-weight="700">PENAL</text>
+  <text x="860" y="72" text-anchor="middle" class="w" font-size="12.5" font-weight="700">RECARGO (Art. 164)</text>
+
+  <!-- Rows -->
+  <g font-size="11.5">
+    <rect y="86" width="960" height="46" fill="#f8fbfd"/>
+    <text x="14" y="114" class="b">Finalidad</text>
+    <text x="172" y="106" class="t">Sancionar el incumplimiento</text><text x="172" y="122" class="t">preventivo (preventiva)</text>
+    <text x="372" y="106" class="t">Reparar íntegramente el</text><text x="372" y="122" class="t">daño sufrido por la víctima</text>
+    <text x="572" y="106" class="t">Castigar conductas graves</text><text x="572" y="122" class="t">que crean peligro o daño</text>
+    <text x="772" y="106" class="t">Sancionar + compensar</text><text x="772" y="122" class="t">al trabajador (+30-50 %)</text>
+
+    <rect y="132" width="960" height="46" fill="#ffffff"/>
+    <text x="14" y="160" class="b">Órgano</text>
+    <text x="172" y="152" class="t">ITSS (acta) y Autoridad</text><text x="172" y="168" class="t">Laboral (resolución)</text>
+    <text x="372" y="152" class="t">Juzgado de lo Social</text><text x="372" y="168" class="t">(art. 2.b LRJS)</text>
+    <text x="572" y="152" class="t">Juzgado de Instrucción,</text><text x="572" y="168" class="t">Penal / Audiencia + Fiscalía</text>
+    <text x="772" y="152" class="t">Propuesta ITSS, resuelve</text><text x="772" y="168" class="t">INSS, recauda TGSS</text>
+
+    <rect y="178" width="960" height="46" fill="#f8fbfd"/>
+    <text x="14" y="206" class="b">¿Exige accidente?</text>
+    <text x="172" y="206" class="t" font-weight="700">NO (basta infracción)</text>
+    <text x="372" y="206" class="t" font-weight="700">SÍ (daño efectivo)</text>
+    <text x="572" y="198" class="t" font-weight="700">316-317: NO (peligro grave)</text><text x="572" y="214" class="t">142/152: SÍ (muerte/lesión)</text>
+    <text x="772" y="206" class="t" font-weight="700">SÍ (AT/EP con prestación)</text>
+
+    <rect y="224" width="960" height="46" fill="#ffffff"/>
+    <text x="14" y="252" class="b">Sujeto responsable</text>
+    <text x="172" y="244" class="t">Empresa (persona jurídica)</text><text x="172" y="260" class="t">o SPA / auditora</text>
+    <text x="372" y="244" class="t">Empresa, aseguradora,</text><text x="372" y="260" class="t">SPA/técnicos (RC prof.)</text>
+    <text x="572" y="244" class="t">Personas físicas garantes</text><text x="572" y="260" class="t">(admin., mandos, técnicos)</text>
+    <text x="772" y="244" class="t">Empresario infractor</text><text x="772" y="260" class="t">(o sucesora art. 44 ET)</text>
+
+    <rect y="270" width="960" height="46" fill="#f8fbfd"/>
+    <text x="14" y="298" class="b">Asegurable</text>
+    <text x="172" y="298" class="t">NO (sanción administrativa)</text>
+    <text x="372" y="290" class="t" font-weight="700">SÍ (RC patronal y RC</text><text x="372" y="306" class="t">profesional)</text>
+    <text x="572" y="290" class="t">Pena: NO · RC ex delicto:</text><text x="572" y="306" class="t">SÍ (salvo dolo)</text>
+    <text x="772" y="290" class="t" font-weight="700" fill="#c62828">PROHIBIDO (nulo de</text><text x="772" y="306" class="t" fill="#c62828">pleno derecho, 164.2)</text>
+
+    <rect y="316" width="960" height="46" fill="#ffffff"/>
+    <text x="14" y="344" class="b">Prescripción</text>
+    <text x="172" y="336" class="t">Leves: 1 año · Graves: 3 a.</text><text x="172" y="352" class="t">Muy graves: 5 años (4.3)</text>
+    <text x="372" y="336" class="t">1 año desde consolidación</text><text x="372" y="352" class="t">de secuelas / alta</text>
+    <text x="572" y="336" class="t">5 años (delitos menos</text><text x="572" y="352" class="t">graves, art. 131 CP)</text>
+    <text x="772" y="336" class="t">5 años desde resolución</text><text x="772" y="352" class="t">prestación / fin penal</text>
+
+    <rect y="362" width="960" height="58" fill="#f8fbfd"/>
+    <text x="14" y="394" class="b">Compatibilidad</text>
+    <text x="172" y="384" class="t">Compatible con Civil y</text><text x="172" y="400" class="t">Recargo; cede ante Penal</text>
+    <text x="372" y="384" class="t">Compatible con todas</text><text x="372" y="400" class="t">(no descuenta el recargo)</text>
+    <text x="572" y="384" class="t">Bloquea sanción admin.</text><text x="572" y="400" class="t">(non bis in idem); compatible</text><text x="572" y="414" class="t">con Civil y Recargo</text>
+    <text x="772" y="384" class="t" font-weight="700">100 % compatible con</text><text x="772" y="400" class="t">Admin., Civil y Penal</text>
+  </g>
+  <!-- Vertical grid lines -->
+  <path d="M160 48 V420 M360 48 V420 M560 48 V420 M760 48 V420" stroke="#d6e4ec" stroke-width="1.2"/>
+</svg>
