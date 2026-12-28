@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><script>if(!location.pathname.endsWith("/"))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curso PRL · Personal de oficinas</title>
@@ -479,12 +479,12 @@ fq:[
 
 const MODS=[M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11,M12];
 
-window.__COURSE_BUILD__="20261228121311";
+window.__COURSE_BUILD__="20261228124831";
 (function(){try{const B=window.__COURSE_BUILD__,k="prl_ofg_build";const o=localStorage.getItem(k);localStorage.setItem(k,B);if(o&&o!==B&&!sessionStorage.getItem("rl_"+B)){sessionStorage.setItem("rl_"+B,"1");location.reload()}}catch(e){}})();
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_ofg_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
 const KEY="curso-prl-ofg-v1";
 const SK="curso-prl-ofg-session",TK="curso-prl-ofg-theme",RK_="curso-prl-ofg-recent";
-const API="https://curso-prl-taf-api.onrender.com";
+const API=location.hostname==="curso-prl-personal-oficinas.onrender.com"?"https://curso-prl-taf-api.onrender.com":(location.protocol==="file:"?"https://curso-prl-taf-api.onrender.com":"");
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let REV=false,REVTOK=null;const REVH="29749c093a063d8b2db08b4e70894194c20471b60c2c4a5396443b09fc6b4b4c";
@@ -583,7 +583,7 @@ main.innerHTML=`<div><span class="tag">Lección ${m} · Apartado ${i+1} de ${LL.
 <div class="card"><b>🎯 Objetivos.</b> Al terminar esta lección podrás:${UL(l.obj)}</div>
 ${l.b.map((b,j)=>`<details class="bl" ${j<2?"open":""}><summary>${b[0]}</summary><div>${b[1]}</div></details>`).join("")}
 <div class="card key"><b>💡 Idea clave.</b> ${l.key}</div>
-${hasQ?`${gameHTML(l.game,k)}<div class="card" id="qc-${k}" ${gOk(l.game,k)?"":"hidden"}><h3>📝 Autoevaluación</h3><p style="color:var(--mut)">Necesitas ${need} aciertos de ${l.q.length} para dar la lección por superada.</p>${quizHTML(l.q,"q"+k)}</div>`:gOnlyL?gameHTML(l.game,k):`<div class="card" style="text-align:center">${st.done[k]?`<p style="color:var(--ok);font-weight:700;margin:0">✅ Apartado completado.</p>`:`<button class="go" id="rdone">✅ Marcar apartado como leído y continuar ▶</button>`}</div>`}
+${hasQ?`${gameHTML(l.game,k)}<div class="card" id="qc-${k}" ${gOk(l.game,k)?"":"hidden"}><h3>📝 Autoevaluación</h3><p style="color:var(--mut)">Necesitas ${need} aciertos de ${l.q.length} para dar la lección por superada.</p>${quizHTML(l.q,"q"+k)}</div>`:gOnlyL?gameHTML(l.game,k):""}
 <div class="pn"><button id="prev">◀ ${i?"Lección "+m+"."+i:"Portada"}</button><button class="btn" id="next">${nxLabel} ▶</button></div></div>`;
 const markRead=()=>{st.scores[k]=0;st.done[k]=1;save();renderNav({m,p:i});progress()};
 if(hasQ){bindGame(l.game,k);bindQuiz(l.q,"q"+k,need,ok=>{att(k);st.scores[k]=Math.max(ok,st.scores[k]||0);if(ok>=need)st.done[k]=1;save();renderNav({m,p:i});progress()})}
