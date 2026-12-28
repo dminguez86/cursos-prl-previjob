@@ -1136,7 +1136,7 @@ const M11 = {
 
 const MODS=[M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11];
 
-window.__COURSE_BUILD__="20261228073214";
+window.__COURSE_BUILD__="20261228075212";
 (function(){try{const B=window.__COURSE_BUILD__,k="prl_der_build";const o=localStorage.getItem(k);localStorage.setItem(k,B);if(o&&o!==B&&!sessionStorage.getItem("rl_"+B)){sessionStorage.setItem("rl_"+B,"1");location.reload()}}catch(e){}})();
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_der_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
 const KEY="curso-prl-der-v1";
@@ -1263,10 +1263,66 @@ const b=ev.target.querySelector("button[type=submit]");b.disabled=true;er.textCo
 try{const r=await api("/api/firma",{method:"POST",body:JSON.stringify({info:true,medical:mr.value==="1",centro:c,localidad:l,signature:sig})});
 if(r.status===401){expired();return}if(!r.ok){er.textContent=r.j.error||"No se pudo guardar la firma.";b.disabled=false;return}
 U={...U,firma:r.j.firma};LS.set(SK,{token:TOKEN,user:U});exam()}catch(e){er.textContent="No hay conexión con el servidor. La firma necesita conexión a internet; inténtalo de nuevo.";b.disabled=false}}}
+
+let _H2P=null,_JSP=null;
+const _loadH2p=()=>_H2P?Promise.resolve(_H2P):new Promise((ok,ko)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";s.onload=()=>ok(_H2P=window.html2pdf);s.onerror=ko;document.head.append(s)});
+const _loadJs=()=>_JSP?Promise.resolve(_JSP):new Promise((ok,ko)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=()=>ok(_JSP=window.jspdf.jsPDF);s.onerror=ko;document.head.append(s)});
+async function _asData(url){const r=await fetch(url);const b=await r.blob();return new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})}
+async function descargarCertificado(btn){
+  const t0=btn?btn.textContent:"";
+  if(btn){btn.disabled=true;btn.textContent="Generando certificado…"}
+  try{
+    const h2p=await _loadH2p(),Js=await _loadJs(),logo=await _asData("assets/logo-certificado.png");
+    const nom=(U&&U.name)||"Técnico/a PREVIJOB (Modo revisión)";
+    const dni=(U&&U.dni)||"00000000X";
+    const emp=(U&&U.company)||"PREVIJOB, S.L.";
+    const mf=/^(\d{4})-(\d{2})-(\d{2})/.exec(String((st.exam&&st.exam.date)||""));
+    const fe=mf?new Date(Date.UTC(+mf[1],+mf[2]-1,+mf[3],12)):new Date();
+    const flarga=fe.toLocaleDateString("es-ES",{timeZone:"Europe/Madrid",weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    const freal=fe.toLocaleDateString("es-ES",{timeZone:"Europe/Madrid",day:"2-digit",month:"2-digit",year:"numeric"});
+    const cont=MODS.map(M=>`<p class="ln">${esc(M.t)}</p>`).join("");
+    const w=document.createElement("div");
+    w.innerHTML=`<article class="cert"><style>
+.cert{width:210mm;height:297mm;box-sizing:border-box;position:relative;overflow:hidden;background:#fff;color:#000;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:10.5pt;line-height:5.18mm}
+.cert .logo{position:absolute;top:12.3mm;right:12.4mm;width:58.9mm;height:auto}
+.cert .cuerpo{padding:31.5mm 36mm 18mm 25.2mm}
+.cert .fecha,.cert .intro,.cert .modalidad{margin:0 0 5.15mm}
+.cert .certifico{margin:0 0 5.15mm;min-height:15.54mm}
+.cert .accion{font-weight:700;margin:0 0 3.2mm}
+.cert .caja{border:0.35pt solid #595959;box-sizing:border-box;width:145.84mm;height:auto;margin:0 0 5.4mm 1.6mm;padding:3.2mm 4mm 3mm 15.5mm}
+.cert .caja .ln{margin:0;padding:0;font-size:10pt;line-height:3.41mm}
+.cert .legal{font-style:italic;margin:0}
+.cert .legal .enf{font-weight:700;font-style:italic}
+.cert .firma-bloque{position:absolute;left:110.2mm;top:213.6mm;width:62.6mm;text-align:center}
+.cert .firmante{margin:26mm 0 0;font-size:10pt;line-height:12pt}
+</style>
+<img class="logo" src="${logo}" alt="PREVIJOB · Servicio de Prevención">
+<div class="cuerpo">
+  <p class="fecha">Tarragona, a ${esc(flarga)}.</p>
+  <p class="intro"><b>PREVIJOB, S.L.</b>, Servicio de Prevención Ajeno acreditado con el número SP-0014-T y con N.I.F. B55661755,</p>
+  <p class="certifico"><b>CERTIFICA</b> que el trabajador/a <b>Dº/Dª ${esc(nom)}</b> con NIF ${esc(dni)}, perteneciente a <b>${esc(emp)}</b>, ha realizado con aprovechamiento la siguiente acción formativa interna:</p>
+  <p class="accion">DERECHO Y RESPONSABILIDADES EN PREVENCIÓN DE RIESGOS LABORALES</p>
+  <div class="caja">${cont}</div>
+  <p class="modalidad">En modalidad <b>on-line</b>, con una duración total de <b>2</b>h. el <b>${esc(freal)}</b>.</p>
+  <p class="legal">La empresa ha impartido esta <span class="enf">formación e información de carácter interno</span> en el marco del plan de <span class="enf">formación continua</span> del personal técnico de prevención de riesgos laborales.</p>
+</div>
+<div class="firma-bloque"><p class="firmante"><b>PREVIJOB, S.L.</b><br>Servicio de Prevención Ajeno<br>N.I.F. B55661755</p></div>
+</article>`;
+    const el=w.querySelector(".cert");
+    const cv=await h2p().set({html2canvas:{scale:2,useCORS:true,backgroundColor:"#fff",scrollX:0,scrollY:0,letterRendering:true}}).from(el).toCanvas().get("canvas");
+    const doc=new Js({orientation:"portrait",unit:"mm",format:"a4"});
+    const hMm=cv.height/cv.width*210,img=cv.toDataURL("image/jpeg",0.98);
+    if(hMm<=297)doc.addImage(img,"JPEG",0,0,210,hMm);else doc.addImage(img,"JPEG",0,0,210*297/hMm,297);
+    doc.save("Certificado-"+String(nom).replace(/[^\w\u00C0-\u017F]+/g,"-")+".pdf");
+  }catch(e){alert("No se pudo generar el certificado: "+e.message)}
+  if(btn){btn.disabled=false;btn.textContent=t0}
+}
+
 function exam(){const all=MODS.flatMap(M=>M.L.flatMap(l=>l.q.concat(l.x||[]))),pin=shuffle(MODS.flatMap(M=>M.L.flatMap(l=>(l.e||[]).map(i=>l.q[i])))).slice(0,EXAMPIN);const pool=shuffle(pin.concat(shuffle(all.filter(q=>!pin.includes(q)))).slice(0,EXAMN));const n=Math.min(EXAMN,pool.length),need=Math.ceil(n*.7);
 const qs=pool.slice(0,n).map(q=>{const o=shuffle(q[1].map((t,j)=>({t,c:j===q[2]})));return[q[0],o.map(x=>x.t),o.findIndex(x=>x.c)]});
-main.innerHTML=`<div><div class="hero"><span class="tag" style="background:#ffffff22;color:#fff;border-color:#ffffff55">Evaluación final del curso</span><h2>🎓 Examen final</h2><p>${n} preguntas al azar de un banco de ${pool.length}, de todas las lecciones. Necesitas ${need} aciertos (70 %) para superar el curso (APTO). ${st.exam?"Mejor nota: "+st.exam.ok+"/"+st.exam.n:""}</p></div><div class="card">${quizHTML(qs,"ex")}</div><div class="pn"><button id="prev">◀ Portada</button><button class="btn" id="next">👤 Mi cuenta ▶</button></div></div>`;
-bindQuiz(qs,"ex",need,ok=>{att("exam");const pass=ok>=need,d=new Date().toISOString().slice(0,10);if(!st.exam||ok>st.exam.ok||(pass&&!st.exam.pass))st.exam={ok,n,pass:pass||(st.exam&&st.exam.pass)||false,date:pass?d:(st.exam&&st.exam.date)||d};if(pass)st.done.exam=1;save();renderNav({p:"exam"});progress()});
+main.innerHTML=`<div><div class="hero"><span class="tag" style="background:#ffffff22;color:#fff;border-color:#ffffff55">Evaluación final del curso</span><h2>🎓 Examen final</h2><p>${n} preguntas al azar de un banco de ${pool.length}, de todas las lecciones. Necesitas ${need} aciertos (70 %) para superar el curso (APTO). ${st.exam?"Mejor nota: "+st.exam.ok+"/"+st.exam.n:""}</p></div><div id="certbox">${st.exam&&st.exam.pass?'<div class="card" style="border-left:4px solid #16a34a"><h3>🎓 Curso superado (APTO)</h3><p>Ya puedes descargar tu certificado interno de formación continua emitido por PREVIJOB, S.L.</p><button type="button" class="btn" id="dlcert">🎓 Descargar certificado (PDF)</button></div>':""}</div><div class="card">${quizHTML(qs,"ex")}</div><div class="pn"><button id="prev">◀ Portada</button><button class="btn" id="next">👤 Mi cuenta ▶</button></div></div>`;
+const bindCert=()=>{const b=$("#dlcert");if(b)b.onclick=()=>descargarCertificado(b)};bindCert();
+bindQuiz(qs,"ex",need,ok=>{att("exam");const pass=ok>=need,d=new Date().toISOString().slice(0,10);if(!st.exam||ok>st.exam.ok||(pass&&!st.exam.pass))st.exam={ok,n,pass:pass||(st.exam&&st.exam.pass)||false,date:pass?d:(st.exam&&st.exam.date)||d};if(pass){st.done.exam=1;const cb=$("#certbox");if(cb){cb.innerHTML='<div class="card" style="border-left:4px solid #16a34a"><h3>🎓 ¡Enhorabuena! Curso superado (APTO)</h3><p>Ya puedes descargar tu certificado interno de formación continua emitido por PREVIJOB, S.L.</p><button type="button" class="btn" id="dlcert">🎓 Descargar certificado (PDF)</button></div>';bindCert();cb.scrollIntoView({behavior:"smooth",block:"center"})}}save();renderNav({p:"exam"});progress()});
 $("#prev").onclick=()=>go({p:"home"});$("#next").onclick=()=>go({p:"account"});}
 function bindMedia(){}
 let LBret=null;
@@ -1329,12 +1385,13 @@ if(!r.ok){er.textContent=r.j.error||"No se pudo acceder.";busy(f,false);return}s
 function account(){
 main.innerHTML=`<div><div class="hero"><h2>👤 Mi cuenta</h2><p>${esc(U.name)} · ${esc(U.dni)} · ${esc(U.company)} · ${esc(U.email)}</p></div>
 <div class="card"><h3>⏱️ Tiempo de conexión</h3><p>Has dedicado <b>${fmtT(st.timeSec)}</b> al curso (tiempo activo con la sesión iniciada y el curso en pantalla).</p></div>
+${st.exam&&st.exam.pass?`<div class="card" style="border-left:4px solid #16a34a"><h3>🎓 Certificado del curso</h3><p>Has superado el examen final (<b>APTO</b>). Puedes descargar tu certificado interno de formación continua en PDF.</p><button type="button" class="btn" id="dlcert2">🎓 Descargar certificado (PDF)</button></div>`:""}
 <div class="card"><h3>📄 Manual del curso</h3><p>Descarga el manual completo de <b>Derecho y responsabilidades en PRL</b> para tenerlo siempre disponible como documento de consulta.</p><a class="btn" href="informacion-puesto-derecho-responsabilidades-prl.pdf" download="Manual-Derecho-y-responsabilidades-PRL.pdf" style="text-decoration:none;display:inline-block">⬇️ Descargar manual (PDF)</a></div>
 <div class="card"><h3>Mi registro</h3><p>Tu progreso se guarda en tu cuenta y se sincroniza entre dispositivos: puedes continuar el curso desde otro ordenador o móvil accediendo con tu DNI/NIE y tu PIN. Estado: <span id="sync2"></span></p><button class="btn" id="dl">⬇️ Descargar mi registro (JSON)</button> <button id="sn">🔄 Sincronizar ahora</button></div>
 <div class="card"><h3>Sesión</h3><p><button id="nu">➕ Dar de alta a otra persona</button> <button id="sw">🔁 Cambiar de usuario</button> <button id="lo">🚪 Cerrar sesión</button></p></div>
 <div class="card alert"><b>Eliminar mi cuenta.</b> Borra definitivamente tu alta, tu progreso y tus notas del servidor y de este navegador. <button id="del">Eliminar</button></div></div>`;
 $("#sync2").textContent=$("#sync")?$("#sync").textContent:"";
-$("#dl").onclick=download;$("#lo").onclick=logout;$("#sw").onclick=logout;$("#nu").onclick=()=>{logout();auth("signup")};$("#sn").onclick=async()=>{await sync();$("#sync2").textContent=$("#sync").textContent};
+const dc2=$("#dlcert2");if(dc2)dc2.onclick=()=>descargarCertificado(dc2);$("#dl").onclick=download;$("#lo").onclick=logout;$("#sw").onclick=logout;$("#nu").onclick=()=>{logout();auth("signup")};$("#sn").onclick=async()=>{await sync();$("#sync2").textContent=$("#sync").textContent};
 $("#del").onclick=async()=>{if(!confirm("¿Eliminar definitivamente tu cuenta, tu progreso y tus notas?"))return;const r=await api("/api/me",{method:"DELETE"}).catch(()=>({ok:false}));if(!r.ok){alert("No se pudo eliminar: necesitas conexión a internet.");return}LS.del(KEY+":"+U.dni);LS.set(RK_,recent().filter(x=>x.dni!==U.dni));logout()}}
 function download(){const det=MODS.map((M,m)=>({leccion_n:m,titulo:M.t,porcentaje:modPct(m),lecciones:M.L.map((l,i)=>({leccion:m+"."+(i+1),titulo:l.t,minutos:l.min,superada:!!st.done[m+"-"+i],nota:st.scores[m+"-"+i]??null,preguntas:0})),test_modulo:{superado:!!st.done[m+"-final"],nota:st.scores[m+"-final"]??null,preguntas:FINALN,aciertos_necesarios:FINALN}}));
 const r={curso:"PRL · Derecho y responsabilidades en PRL (técnicos de prevención)",generado:new Date().toISOString(),usuario:{...U},duracion_horas:+(TOT()/60).toFixed(2),tiempo_conexion_seg:st.timeSec|0,tiempo_por_hito_seg:st.timeByKey||{},intentos:st.attempts||{},progreso_total:Math.round(allKeys().filter(k=>st.done[k]).length/allKeys().length*100),examen_final:st.exam||null,modulos:det};
