@@ -1136,7 +1136,7 @@ const M11 = {
 
 const MODS=[M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11];
 
-window.__COURSE_BUILD__="20261228072238";
+window.__COURSE_BUILD__="20261228073214";
 (function(){try{const B=window.__COURSE_BUILD__,k="prl_der_build";const o=localStorage.getItem(k);localStorage.setItem(k,B);if(o&&o!==B&&!sessionStorage.getItem("rl_"+B)){sessionStorage.setItem("rl_"+B,"1");location.reload()}}catch(e){}})();
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_der_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
 const KEY="curso-prl-der-v1";
@@ -1196,8 +1196,8 @@ const RACK=`<button type="button" class="hzoom" aria-label="Ampliar la imagen de
 function heroX(){const nL=MODS.reduce((a,M)=>a+M.L.length,0),nQ=MODS.reduce((a,M)=>a+M.L.reduce((b,l)=>b+l.q.length,0),0);
 const ks=allKeys(),dn=ks.filter(k=>st.done[k]).length,pc=Math.round(dn/ks.length*100),nx=nextStep();
 const mc=MODS.map((M,m)=>`<div class="mc lc" data-v="${nx.startsWith(m+"-")?nx:m+"-0"}"><span class="n" aria-hidden="true">${String(m).padStart(2,"0")}</span><span class="tag">Lección ${m}</span><h3>${M.t}</h3><p>${M.L.length} ${M.L.length===1?"lección":"lecciones"}</p><div class="mp"><i style="width:${modPct(m)}%"></i></div></div>`).join("");
-return `<section class="hx hxp"><div><img class="logo-x" src="${LOGO}" alt="PREVIJOB · Servicio de Prevención"><br><span class="eyb">Formación PRL · Art. 19 Ley 31/1995</span><h2>Derecho y responsabilidades <em>en PRL</em></h2><p class="sub">Formación jurídica aplicada para técnicos de prevención de riesgos laborales: diferencias entre Derecho administrativo, civil y penal, cuantías TRLISOS vigentes, recargo de prestaciones (art. 164 TRLGSS), responsabilidades de cada actor (empresario, trabajador, mandos, SPA/técnico, CAE y obras) y actuación práctica ante un accidente de trabajo.</p>
-<div class="cta"><button class="go lc" data-v="${nx}">${dn?"Continuar curso ▶":"Empezar curso ▶"}</button><button class="go2 lc" data-v="0-1">⚖️ Mapa de responsabilidades</button></div>
+return `<section class="hx hxp"><div><img class="logo-x" src="${LOGO}" alt="PREVIJOB · Servicio de Prevención"><br><span class="eyb">Formación interna · Técnicos de prevención PREVIJOB</span><h2>Derecho y responsabilidades <em>en PRL</em></h2><p class="sub">Formación jurídica aplicada para técnicos de prevención de riesgos laborales: diferencias entre Derecho administrativo, civil y penal, cuantías TRLISOS vigentes, recargo de prestaciones (art. 164 TRLGSS), responsabilidades de cada actor (empresario, trabajador, mandos, SPA/técnico, CAE y obras) y actuación práctica ante un accidente de trabajo.</p>
+<div class="cta"><button class="go lc" data-v="${nx}">${dn?"Continuar curso ▶":"Empezar curso ▶"}</button><a class="go2" href="informacion-puesto-derecho-responsabilidades-prl.pdf" download="Manual-Derecho-y-responsabilidades-PRL.pdf" style="text-decoration:none;display:inline-flex;align-items:center">📄 Descargar manual (PDF)</a></div>
 <div class="pbar"><small>Tu progreso: ${pc}% (${dn}/${ks.length} hitos)</small><div><i style="width:${pc}%"></i></div></div></div>${RACK}</section>
 <div class="stats"><div class="stat"><b>${MODS.length}</b><span>lecciones</span></div><div class="stat"><b>${nL}</b><span>apartados</span></div><div class="stat"><b>${MODS.length}</b><span>tests finales de lección (5/5)</span></div></div>
 <div class="mods">${mc}</div>`}
@@ -1263,7 +1263,7 @@ const b=ev.target.querySelector("button[type=submit]");b.disabled=true;er.textCo
 try{const r=await api("/api/firma",{method:"POST",body:JSON.stringify({info:true,medical:mr.value==="1",centro:c,localidad:l,signature:sig})});
 if(r.status===401){expired();return}if(!r.ok){er.textContent=r.j.error||"No se pudo guardar la firma.";b.disabled=false;return}
 U={...U,firma:r.j.firma};LS.set(SK,{token:TOKEN,user:U});exam()}catch(e){er.textContent="No hay conexión con el servidor. La firma necesita conexión a internet; inténtalo de nuevo.";b.disabled=false}}}
-function exam(){if(REV?!REVSIG:!(U&&U.firma)){firma();return}const all=MODS.flatMap(M=>M.L.flatMap(l=>l.q.concat(l.x||[]))),pin=shuffle(MODS.flatMap(M=>M.L.flatMap(l=>(l.e||[]).map(i=>l.q[i])))).slice(0,EXAMPIN);const pool=shuffle(pin.concat(shuffle(all.filter(q=>!pin.includes(q)))).slice(0,EXAMN));const n=Math.min(EXAMN,pool.length),need=Math.ceil(n*.7);
+function exam(){const all=MODS.flatMap(M=>M.L.flatMap(l=>l.q.concat(l.x||[]))),pin=shuffle(MODS.flatMap(M=>M.L.flatMap(l=>(l.e||[]).map(i=>l.q[i])))).slice(0,EXAMPIN);const pool=shuffle(pin.concat(shuffle(all.filter(q=>!pin.includes(q)))).slice(0,EXAMN));const n=Math.min(EXAMN,pool.length),need=Math.ceil(n*.7);
 const qs=pool.slice(0,n).map(q=>{const o=shuffle(q[1].map((t,j)=>({t,c:j===q[2]})));return[q[0],o.map(x=>x.t),o.findIndex(x=>x.c)]});
 main.innerHTML=`<div><div class="hero"><span class="tag" style="background:#ffffff22;color:#fff;border-color:#ffffff55">Evaluación final del curso</span><h2>🎓 Examen final</h2><p>${n} preguntas al azar de un banco de ${pool.length}, de todas las lecciones. Necesitas ${need} aciertos (70 %) para superar el curso (APTO). ${st.exam?"Mejor nota: "+st.exam.ok+"/"+st.exam.n:""}</p></div><div class="card">${quizHTML(qs,"ex")}</div><div class="pn"><button id="prev">◀ Portada</button><button class="btn" id="next">👤 Mi cuenta ▶</button></div></div>`;
 bindQuiz(qs,"ex",need,ok=>{att("exam");const pass=ok>=need,d=new Date().toISOString().slice(0,10);if(!st.exam||ok>st.exam.ok||(pass&&!st.exam.pass))st.exam={ok,n,pass:pass||(st.exam&&st.exam.pass)||false,date:pass?d:(st.exam&&st.exam.date)||d};if(pass)st.done.exam=1;save();renderNav({p:"exam"});progress()});
@@ -1297,7 +1297,7 @@ function expired(){const d=U&&U.dni;U=null;TOKEN=null;LS.del(SK);setHeader();aut
 function logout(){if(U){tick(2)}tLast=null;U=null;TOKEN=null;st=emptySt();LS.del(SK);setHeader();auth("login")}
 const WAKE="Conectando con el servidor… si estaba en reposo puede tardar hasta 1 minuto.";
 function auth(mode,pre,msg){nav.innerHTML="";const list=recent();mode=mode||(list.length?"login":"signup");
-main.innerHTML=`<div class="view auth"><section class="hx ah hxp"><div><img class="logo-x" src="${LOGO}" alt="PREVIJOB · Servicio de Prevención"><br><span class="eyb">Formación PRL · Art. 19 Ley 31/1995</span><h2>Derecho en PRL: <em>entra al curso</em></h2><p class="sub">Date de alta una sola vez con tus datos y un PIN. Tu progreso, tus notas y tu resultado quedan registrados a tu nombre y podrás continuar desde cualquier dispositivo.</p></div>${RACK}</section>
+main.innerHTML=`<div class="view auth"><section class="hx ah hxp"><div><img class="logo-x" src="${LOGO}" alt="PREVIJOB · Servicio de Prevención"><br><span class="eyb">Formación interna · Técnicos de prevención PREVIJOB</span><h2>Derecho en PRL: <em>entra al curso</em></h2><p class="sub">Date de alta una sola vez con tus datos y un PIN. Tu progreso, tus notas y tu resultado quedan registrados a tu nombre y podrás continuar desde cualquier dispositivo.</p></div>${RACK}</section>
 <div class="tabs" role="tablist"><button role="tab" id="tsign" aria-selected="${mode==="signup"}" class="${mode==="signup"?"btn":""}">✍️ Darme de alta</button><button role="tab" id="tlog" aria-selected="${mode==="login"}" class="${mode==="login"?"btn":""}">🔑 Acceder</button></div>
 ${mode==="signup"?`<form class="card af" id="fs" novalidate><h3>Alta de la persona trabajadora</h3>
 <label>Nombre y apellidos *<input id="fn" autocomplete="name" maxlength="80" required></label>
@@ -1319,16 +1319,17 @@ if(mode==="signup")$("#fs").onsubmit=async ev=>{ev.preventDefault();const f=ev.t
 const bad=[];if(n.length<5||!/\s/.test(n))bad.push("nombre y apellidos");if(!validDni(d))bad.push("DNI/NIE válido (comprueba la letra)");if(c.length<2)bad.push("empresa");if(!validMail(m))bad.push("correo corporativo válido");if(p.length<4)bad.push("PIN de al menos 4 caracteres");else if(p!==$("#fp2").value)bad.push("los dos PIN deben coincidir");if(!$("#fc").checked)bad.push("aceptar la información de protección de datos");
 if(bad.length){er.textContent="Revisa: "+bad.join(", ")+".";return}
 const anon=LS.get(KEY,null),old=LS.get(KEY+":"+d,null),prog=old||anon||{};
-busy(f,true);er.textContent=WAKE;try{const r=await api("/api/register",{method:"POST",body:JSON.stringify({name:n,dni:d,company:c,email:m,pin:p,consent:true,course:"aut",progress:prog})});
+busy(f,true);er.textContent=WAKE;try{const r=await api("/api/register",{method:"POST",body:JSON.stringify({name:n,dni:d,company:c,email:m,pin:p,consent:true,course:"der",progress:prog})});
 if(!r.ok){er.textContent=r.j.error||"No se pudo completar el alta.";busy(f,false);return}if(anon&&!old)LS.del(KEY);LS.del(KEY+":"+d);start(r.j.user,r.j.token,r.j.progress)}catch(e){er.textContent="No hay conexión con el servidor. El alta necesita conexión a internet; inténtalo de nuevo.";busy(f,false)}};
 else{main.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{$("#ld").value=b.dataset.d;$("#lp").focus()});
 $("#fl").onsubmit=async ev=>{ev.preventDefault();const f=ev.target,d=normDni($("#ld").value),p=$("#lp").value,er=$("#lerr");
 if(!validDni(d)){er.textContent="Introduce un DNI/NIE válido.";return}if(!p){er.textContent="Introduce tu PIN.";return}
-busy(f,true);er.textContent=WAKE;try{const r=await api("/api/login",{method:"POST",body:JSON.stringify({dni:d,pin:p,course:"aut"})});
+busy(f,true);er.textContent=WAKE;try{const r=await api("/api/login",{method:"POST",body:JSON.stringify({dni:d,pin:p,course:"der"})});
 if(!r.ok){er.textContent=r.j.error||"No se pudo acceder.";busy(f,false);return}start(r.j.user,r.j.token,r.j.progress)}catch(e){er.textContent="No hay conexión con el servidor. Inténtalo de nuevo.";busy(f,false)}}}}
 function account(){
 main.innerHTML=`<div><div class="hero"><h2>👤 Mi cuenta</h2><p>${esc(U.name)} · ${esc(U.dni)} · ${esc(U.company)} · ${esc(U.email)}</p></div>
 <div class="card"><h3>⏱️ Tiempo de conexión</h3><p>Has dedicado <b>${fmtT(st.timeSec)}</b> al curso (tiempo activo con la sesión iniciada y el curso en pantalla).</p></div>
+<div class="card"><h3>📄 Manual del curso</h3><p>Descarga el manual completo de <b>Derecho y responsabilidades en PRL</b> para tenerlo siempre disponible como documento de consulta.</p><a class="btn" href="informacion-puesto-derecho-responsabilidades-prl.pdf" download="Manual-Derecho-y-responsabilidades-PRL.pdf" style="text-decoration:none;display:inline-block">⬇️ Descargar manual (PDF)</a></div>
 <div class="card"><h3>Mi registro</h3><p>Tu progreso se guarda en tu cuenta y se sincroniza entre dispositivos: puedes continuar el curso desde otro ordenador o móvil accediendo con tu DNI/NIE y tu PIN. Estado: <span id="sync2"></span></p><button class="btn" id="dl">⬇️ Descargar mi registro (JSON)</button> <button id="sn">🔄 Sincronizar ahora</button></div>
 <div class="card"><h3>Sesión</h3><p><button id="nu">➕ Dar de alta a otra persona</button> <button id="sw">🔁 Cambiar de usuario</button> <button id="lo">🚪 Cerrar sesión</button></p></div>
 <div class="card alert"><b>Eliminar mi cuenta.</b> Borra definitivamente tu alta, tu progreso y tus notas del servidor y de este navegador. <button id="del">Eliminar</button></div></div>`;
