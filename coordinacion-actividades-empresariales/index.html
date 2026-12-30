@@ -1480,7 +1480,7 @@ const M12 = {
 
 const MODS=[M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11,M12];
 
-window.__COURSE_BUILD__="20261230153156";
+window.__COURSE_BUILD__="20261230153247";
 (function(){try{const B=window.__COURSE_BUILD__,k="prl_cae_build";const o=localStorage.getItem(k);localStorage.setItem(k,B);if(o&&o!==B&&!sessionStorage.getItem("rl_"+B)){sessionStorage.setItem("rl_"+B,"1");location.reload()}}catch(e){}})();
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_cae_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
 const KEY="curso-prl-cae-v1";
@@ -1533,7 +1533,7 @@ function renderNav(v){nav.innerHTML=`<a data-v="home" class="${v.p==="home"?"on"
 nav.querySelectorAll("a").forEach(a=>a.onclick=()=>go(parse(a.dataset.v)));syncState(st.dirty?(navigator.onLine?"err":"off"):"ok");}
 function parse(s){if(!s||s==="home")return{p:"home"};if(s==="exam"||s==="account")return{p:s};const[m,p]=s.split("-");if(!MODS[+m]||!(p==="final"||MODS[+m].L[+p]))return{p:"home"};return{m:+m,p:p==="final"?"final":+p}}
 function go(v){if(!U){auth();return}const vk=vkey(v);if(vk&&locked(vk)){lockView(vk);return}curV=v;nav.classList.remove("open");st.last=(v.p==="home"||v.p==="exam"||v.p==="account")?v.p:v.m+"-"+v.p;save();renderNav(v);progress();
-if(v.p==="home")home();else if(v.p==="exam")exam();;else if(v.p==="account")account();else if(v.p==="final")finalTest(v.m);else lesson(v.m,v.p);main.firstElementChild.classList.add("view");scrollTo({top:0,behavior:"smooth"});}
+if(v.p==="home")home();else if(v.p==="exam")exam();else if(v.p==="account")account();else if(v.p==="final")finalTest(v.m);else lesson(v.m,v.p);main.firstElementChild.classList.add("view");scrollTo({top:0,behavior:"smooth"});}
 function lockView(k){nav.classList.remove("open");renderNav(curV);progress();const nx=nextStep();main.innerHTML=`<div class="view"><div class="card alert lockv" role="alert"><h2>🔒 Contenido bloqueado</h2><p>${esc(lockMsg(k))}</p><p>El curso se realiza en orden: cada apartado se abre al leer el apartado anterior, y al terminar los apartados de cada lección hay que superar su test final con 5 de 5 aciertos (100 %) para abrir la siguiente lección. El examen final se abre al superar los tests finales de todas las lecciones.</p><button class="btn" id="gonx">Ir a lo pendiente ▶</button></div></div>`;$("#gonx").onclick=()=>go(parse(nx));scrollTo({top:0,behavior:"smooth"})}
 function nextStep(){for(let m=0;m<MODS.length;m++){const i=MODS[m].L.findIndex((_,j)=>!st.done[m+"-"+j]);if(i>=0)return m+"-"+i;if(!st.done[m+"-final"])return m+"-final"}return "exam"}
 const RACK=`<button type="button" class="hzoom" aria-label="Ampliar la imagen de portada"><img class="zoom" src="assets/portada.webp" data-hd="assets/portada-hd.webp" alt="Técnico de prevención coordinando actividades empresariales entre empresas concurrentes en un centro industrial">🔍 Ver imagen</button>`;
