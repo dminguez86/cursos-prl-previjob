@@ -1224,7 +1224,7 @@ const M10 = {
 
 const MODS=[M1,M2,M3,M4,M5,M6,M7,M8,M9,M10];
 
-window.__COURSE_BUILD__="20261230075950";
+window.__COURSE_BUILD__="20261230080238";
 (function(){try{const B=window.__COURSE_BUILD__,k="prl_rui_build";const o=localStorage.getItem(k);localStorage.setItem(k,B);if(o&&o!==B&&!sessionStorage.getItem("rl_"+B)){sessionStorage.setItem("rl_"+B,"1");location.reload()}}catch(e){}})();
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_rui_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
 const KEY="curso-prl-rui-v1";
@@ -1495,7 +1495,7 @@ else{setHeader();auth()}}})();
 const PK=()=>"curso-prl-rui-plan-v1:"+(U?U.dni:"rev");
 function loadPlanSt(){return LS.get(PK(),{wiz:{i:0,d:{}},plan:null})}
 function savePlanSt(ps){LS.set(PK(),ps)}
-const M3={t:"Módulo 3: Planificador de la medición de ruido",s:"Asistente paso a paso que, con los datos del cliente, propone estrategia, muestras, duraciones, instrumentos y checklist según los criterios del curso."};
+const PLAN_M3={t:"Módulo 3: Planificador de la medición de ruido",s:"Asistente paso a paso que, con los datos del cliente, propone estrategia, muestras, duraciones, instrumentos y checklist según los criterios del curso."};
 const fmt=(n,d=2)=>(Math.round(n*10**d)/10**d).toString().replace(".",",");
 const hm2=h=>{const t=Math.round(h*60);return Math.floor(t/60)+" h"+(t%60?" "+(t%60)+" min":"")};
 const REF={m2l1:[2,0,"Lección 2.1 · UNE-EN ISO 9612"],m2l2:[2,1,"Lección 2.2 · Estrategia basada en la tarea"],m2l3:[3,0,"Lección 3.1 · Estrategia basada en el puesto"],m2l4:[3,1,"Lección 3.2 · Jornada completa"],m2l5:[5,1,"Lección 5.2 · Incertidumbre"],m2l6:[4,0,"Lección 4.1 · Instrumentos de medición"],m2l7:[2,0,"Lección 2.1 · Tablas 5 y 6 (selección)"],m1l1:[0,1,"Lección 0.2 · Tipos de ruido"],m1l3:[1,0,"Lección 1.1 · RD 286/2006"]};
