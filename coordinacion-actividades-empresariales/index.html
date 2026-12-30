@@ -1719,12 +1719,12 @@ if(mode==="signup")$("#fs").onsubmit=async ev=>{ev.preventDefault();const f=ev.t
 const bad=[];if(n.length<5||!/\s/.test(n))bad.push("nombre y apellidos");if(!validDni(d))bad.push("DNI/NIE válido (comprueba la letra)");if(c.length<2)bad.push("empresa");if(!validMail(m))bad.push("correo corporativo válido");if(p.length<4)bad.push("PIN de al menos 4 caracteres");else if(p!==$("#fp2").value)bad.push("los dos PIN deben coincidir");if(!$("#fc").checked)bad.push("aceptar la información de protección de datos");
 if(bad.length){er.textContent="Revisa: "+bad.join(", ")+".";return}
 const anon=LS.get(KEY,null),old=LS.get(KEY+":"+d,null),prog=old||anon||{};
-busy(f,true);er.textContent=WAKE;try{const r=await api("/api/register",{method:"POST",body:JSON.stringify({name:n,dni:d,company:c,email:m,pin:p,consent:true,course:"der",progress:prog})});
+busy(f,true);er.textContent=WAKE;try{const r=await api("/api/register",{method:"POST",body:JSON.stringify({name:n,dni:d,company:c,email:m,pin:p,consent:true,course:"cae",progress:prog})});
 if(!r.ok){er.textContent=r.j.error||"No se pudo completar el alta.";busy(f,false);return}if(anon&&!old)LS.del(KEY);LS.del(KEY+":"+d);start(r.j.user,r.j.token,r.j.progress)}catch(e){er.textContent="No hay conexión con el servidor. El alta necesita conexión a internet; inténtalo de nuevo.";busy(f,false)}};
 else{main.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{$("#ld").value=b.dataset.d;$("#lp").focus()});
 $("#fl").onsubmit=async ev=>{ev.preventDefault();const f=ev.target,d=normDni($("#ld").value),p=$("#lp").value,er=$("#lerr");
 if(!validDni(d)){er.textContent="Introduce un DNI/NIE válido.";return}if(!p){er.textContent="Introduce tu PIN.";return}
-busy(f,true);er.textContent=WAKE;try{const r=await api("/api/login",{method:"POST",body:JSON.stringify({dni:d,pin:p,course:"der"})});
+busy(f,true);er.textContent=WAKE;try{const r=await api("/api/login",{method:"POST",body:JSON.stringify({dni:d,pin:p,course:"cae"})});
 if(!r.ok){er.textContent=r.j.error||"No se pudo acceder.";busy(f,false);return}start(r.j.user,r.j.token,r.j.progress)}catch(e){er.textContent="No hay conexión con el servidor. Inténtalo de nuevo.";busy(f,false)}}}}
 function account(){
 main.innerHTML=`<div><div class="hero"><h2>👤 Mi cuenta</h2><p>${esc(U.name)} · ${esc(U.dni)} · ${esc(U.company)} · ${esc(U.email)}</p></div>
