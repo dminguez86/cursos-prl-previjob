@@ -623,7 +623,7 @@ const M4 = {
 const M5 = {
   t: "Paso 4 · Cuántos puntos y dónde: índice K y malla de tarea",
   fmin: 5,
-  s: "Elegir bien cuántos puntos medir y dónde ponerlos es clave para que los resultados representen de verdad la zona. Aquí tienes las dos fórmulas explicadas de forma muy sencilla con un ejemplo resuelto cada una.",
+  s: "Repartir los puntos de medición en una cuadrícula, primero para el alumbrado general y después para cada zona de tarea.",
   L: [
     {
       t: "Qué malla usar en cada zona y el índice K (ejemplo resuelto)",
@@ -631,46 +631,60 @@ const M5 = {
       min: 10,
       src: ER,
       obj: [
-        "Saber qué criterio de reparto de puntos corresponde a cada tipo de zona (tarea pequeña, tarea extensa, alumbrado general y vía de circulación).",
-        "Calcular el índice del local K y el número mínimo de puntos en alumbrado general sin confundir H con la altura del techo.",
-        "Aplicar el cálculo mediante un ejemplo resuelto sencillo."
+        "Elegir con la tabla rápida cuántos puntos medir en el alumbrado general.",
+        "Repartir los puntos en una cuadrícula centrada y medir a 85 cm del suelo."
       ],
       b: [
-        ["1. Paso 4: cada zona lleva su propia malla",
-          FIGI("assets/l41-indice-k.webp","Corte esquemático de un local mostrando las luminarias, la altura H sobre el plano de 85 cm y una cuadrícula simétrica de puntos","En alumbrado general, la altura H se mide desde el plano de trabajo (85 cm) hasta las luminarias, no hasta el suelo",900,506) +
-          "<p>Antes de medir, decide cómo repartes los puntos según lo que quieres caracterizar (RD 486/1997 e INSST, 2015 y 2024):</p>" +
-          T(["Qué quieres caracterizar", "Cómo se reparten los puntos", "Plano de medición"], [
-            ["<b>Tarea pequeña</b>", "Puede bastar 1 punto en el centro; mejor varios si hay sombras.", "Plano de la tarea (aunque sea vertical o inclinado)."],
-            ["<b>Tarea extensa</b>", "Malla según la longitud mayor <b>d</b> del área (apartado 4.2).", "Plano de la tarea."],
-            ["<b>Alumbrado general</b>", "Número mínimo según el <b>índice del local K</b> (cuadrícula simétrica).", "Horizontal, a <b>85 cm</b> del suelo."],
-            ["<b>Vía de circulación</b>", "En el eje del pasillo: bajo luminarias, entre ellas, en cruces y escalones.", "<b>En el suelo</b>."]
-          ])
+        ["1. Alumbrado general: consulta la tabla rápida",
+          "<p><b>Se mide en una cuadrícula de puntos; cuanto más grande o irregular sea el local, más puntos.</b></p>" +
+          "<p>Para el alumbrado general, el número de puntos depende del <b>índice del local (K)</b>. K resume qué tan grande es el local en relación con la altura a la que están las luminarias. Busca K en la primera columna y lee a la derecha cuántos puntos necesitas como mínimo:</p>" +
+          T(["Si K es…", "Puntos mínimos", "Cómo repartirlos"], [
+            ["Menos de 1", "<b>4 puntos</b>", "2 filas de 2 puntos (2 × 2)"],
+            ["De 1 a menos de 2", "<b>9 puntos</b>", "3 filas de 3 puntos (3 × 3)"],
+            ["De 2 a menos de 3", "<b>16 puntos</b>", "4 filas de 4 puntos (4 × 4)"],
+            ["3 o más", "<b>25 puntos</b>", "5 filas de 5 puntos (5 × 5)"]
+          ]) +
+          "<p>El RD 486/1997 no fija cuántos puntos hay que medir. Este criterio procede del Código Técnico y lo recoge el INSST (2024); anota en el informe el método que has usado.</p>"
         ],
-        ["2. Alumbrado general: calcular el índice K en 3 pasos",
-          "<p>Para saber cuántos puntos mínimos medir en alumbrado general (criterio del Código Técnico recogido por el INSST, 2024), usa esta fórmula:</p>" +
-          NOTE("<b>K = (L × A) / [H × (L + A)]</b><br>Donde <b>L</b> = longitud del local (m), <b>A</b> = anchura (m) y <b>H</b> = altura de las luminarias <b>sobre el plano de trabajo de 85 cm</b> (es decir, altura luminarias − 0,85 m). <b>¡Ojo! H NO es la altura del techo.</b>") +
-          T(["Valor del índice K", "Puntos mínimos en cuadrícula simétrica"], [
-            ["<b>K &lt; 1</b>", "<b>4</b> puntos (2 × 2)"],
-            ["<b>1 ≤ K &lt; 2</b>", "<b>9</b> puntos (3 × 3)"],
-            ["<b>2 ≤ K &lt; 3</b>", "<b>16</b> puntos (4 × 4)"],
-            ["<b>K ≥ 3</b>", "<b>25</b> puntos (5 × 5)"]
+        ["2. Haz esto: cuatro pasos en el local",
+          OL([
+            "<b>Mide el largo, el ancho y la altura útil.</b> Anota todo en metros. La <b>altura útil (H)</b> es la distancia vertical desde el plano de trabajo, situado a 85 cm del suelo, hasta las luminarias. Si mides desde el suelo hasta las luminarias, resta 0,85 m. No uses directamente la altura del techo.",
+            "<b>Obtén K: cálculalo o usa directamente la tabla.</b> Si las medidas coinciden con una fila de la tabla directa de abajo, lee K y el número de puntos sin calcular nada. Si no coinciden, calcula la superficie (largo × ancho). Después multiplica la altura útil por la suma del largo y el ancho, y divide la superficie entre ese producto. El ejemplo de abajo lo muestra con números.",
+            "<b>Elige el número mínimo de puntos en la tabla rápida.</b> Es un mínimo: puedes añadir puntos si hay sombras o rincones oscuros.",
+            "<b>Reparte los puntos en una cuadrícula centrada.</b> Divide la planta en celdas iguales y coloca un punto en el centro de cada celda. Comprueba que la cuadrícula no coincida con la posición de las luminarias: si coincide, añade divisiones para cambiar la separación. Numera los puntos en el plano y mide con el sensor en horizontal, a <b>85 cm del suelo</b>."
           ]) +
-          "<p><b>Ejemplo resuelto sencillo (datos ficticios):</b></p>" +
-          UL([
-            "<b>Datos:</b> taller de <b>L = 12 m</b>, <b>A = 8 m</b>, luminarias colgadas a <b>3,35 m</b> del suelo.",
-            "<b>Paso A · Hallar H:</b> restamos los 85 cm del plano de trabajo → H = 3,35 − 0,85 = <b>2,50 m</b>.",
-            "<b>Paso B · Calcular K:</b> K = (12 × 8) / [2,50 × (12 + 8)] = 96 / (2,50 × 20) = 96 / 50 = <b>1,92</b>.",
-            "<b>Paso C · Leer la tabla:</b> como 1,92 está entre 1 y 2 (1 ≤ K &lt; 2), el mínimo son <b>9 puntos</b> repartidos en una cuadrícula simétrica de 3 × 3 a 85 cm."
+          "<p><b>Tabla directa: de las medidas del local a los puntos.</b> Estos valores sirven únicamente cuando coinciden las tres medidas; si tu local tiene otras, calcula K.</p>" +
+          T(["Largo × ancho del local", "Altura útil", "K", "Puntos mínimos"], [
+            ["3 m × 3 m", "2 m", "0,75", "<b>4</b>"],
+            ["6 m × 6 m", "2 m", "1,50", "<b>9</b>"],
+            ["8 m × 6 m", "2 m", "1,71", "<b>9</b>"],
+            ["10 m × 8 m", "2,5 m", "1,78", "<b>9</b>"],
+            ["10 m × 8 m", "2 m", "2,22", "<b>16</b>"],
+            ["12 m × 12 m", "2 m", "3", "<b>25</b>"]
           ]) +
-          NOTE("<b>Segundo ejemplo rápido (datos ficticios):</b> oficina de 20 × 10 m con luminarias a 2,20 m <i>por encima del plano de trabajo</i> (ya te dan H = 2,20 m) → K = (20 × 10) / [2,20 × (20 + 10)] = 200 / 66 = <b>3,03</b> → como K ≥ 3, corresponden <b>25 puntos</b>.")
+          "<p>Si el local es <b>irregular</b>, por ejemplo en forma de L, divídelo en zonas rectangulares más sencillas que sean homogéneas y prepara una cuadrícula para cada una. Añade puntos en los rincones o zonas con sombras si hace falta.</p>"
+        ],
+        ["3. Si quieres saber de dónde sale K",
+          NOTE("<b>Si quieres saber de dónde sale.</b> El índice del local se calcula así:<br><b>K = (L × A) / [H × (L + A)]</b><br>L es el largo, A es el ancho y H es la altura útil, todo en metros. L × A es la superficie. Con la misma altura útil, un local más amplio suele dar un K mayor y, por tanto, más puntos.")
+        ],
+        ["4. Ejemplo guiado (datos ficticios)",
+          "<p><b>Ejemplo ficticio.</b> Una oficina mide <b>6 m de largo × 6 m de ancho</b>. La <b>altura útil es de 2 m</b> (desde los 85 cm del plano de trabajo hasta las luminarias).</p>" +
+          OL([
+            "<b>Anota las medidas:</b> largo = 6 m; ancho = 6 m; altura útil H = 2 m.",
+            "<b>Obtén K:</b> en la tabla directa aparece K = 1,5. Si lo calculas: superficie = 6 × 6 = <b>36 m²</b>; altura útil × (largo + ancho) = 2 × (6 + 6) = 2 × 12 = <b>24</b>. Por tanto, K = 36 / 24 = <b>1,5</b>.",
+            "<b>Elige los puntos:</b> 1,5 está entre 1 y 2. Según la tabla rápida, son <b>9 puntos como mínimo: 3 × 3</b>.",
+            "<b>Dibuja la cuadrícula:</b> divide el largo en 3 partes de 2 m y el ancho en 3 partes de 2 m. Obtienes 9 celdas de 2 m × 2 m. Marca y numera el centro de cada una: los centros quedan a 1 m, 3 m y 5 m de cada pared.",
+            "<b>Comprueba las luminarias y mide:</b> en este ejemplo, las luminarias están sobre los cruces de las líneas de la cuadrícula, así que ningún punto queda justo debajo. Mide los 9 puntos en horizontal, a 85 cm del suelo."
+          ]) +
+          FIGI("assets/l41-indice-k.webp","Croquis de una oficina ficticia de 6 por 6 metros con nueve puntos numerados y vista lateral de la altura útil","Ejemplo ficticio: oficina de 6 m × 6 m. Los 9 puntos azules están en el centro de cada celda; las luminarias, en amarillo, no coinciden con ellos",1200,760)
         ]
       ],
-      key: "Usa la malla adecuada a cada zona. En alumbrado general calcula K = (L × A) / [H × (L + A)] recordando que H es la distancia de las luminarias al plano de 85 cm, y obtén 4, 9, 16 o 25 puntos.",
+      key: "Haz esto: mide largo, ancho y altura útil; obtén K; elige los puntos mínimos en la tabla (4, 9, 16 o 25); y reparte los puntos en el centro de una cuadrícula, a 85 cm del suelo.",
       q: [],
       eq: [
-        ["En la fórmula del índice del local K = (L × A) / [H × (L + A)], ¿qué distancia representa exactamente H?", ["La altura desde el plano de trabajo (85 cm) hasta las luminarias, no la altura total del techo", "La altura desde el suelo hasta el techo de la nave", "La separación horizontal entre dos luminarias seguidas", "La altura media de las ventanas del local"], 0],
-        ["En una oficina de 20 × 10 m cuyas luminarias están 2,20 m por encima del plano de trabajo (H = 2,20 m), ¿cuántos puntos mínimos exige el índice K?", ["25 puntos, porque K = 200 / (2,20 × 30) = 3,03 (K ≥ 3)", "9 puntos, porque tiene menos de 250 m²", "16 puntos, porque siempre se redondea hacia abajo", "4 puntos, uno en cada esquina"], 0],
-        ["¿Dónde deben colocarse los puntos de medición en una vía de circulación?", ["En el eje de la vía (a ras de suelo), incluyendo puntos bajo luminarias, entre ellas, en cruces y en escalones", "Solo justo debajo de cada luminaria y a 85 cm del suelo", "Únicamente en la entrada y en la salida del pasillo", "Pegados a las paredes laterales a 1 m de altura"], 0]
+        ["El índice K de una sala es exactamente 2. Mirando la tabla rápida, ¿cuántos puntos mínimos necesitas?", ["16 puntos", "9 puntos", "4 puntos", "25 puntos"], 0],
+        ["Un almacén tiene forma de L. ¿Cómo preparas la cuadrícula del alumbrado general?", ["Divido el local en zonas rectangulares más sencillas y homogéneas, y preparo una cuadrícula para cada una", "Mido un solo punto en la puerta y lo tomo como valor de todo el local", "Mido únicamente debajo de una luminaria en cada esquina", "Coloco siempre cuatro puntos, sin importar la forma del local"], 0],
+        ["En la tabla directa, un local de 3 m × 3 m con 2 m de altura útil tiene K = 0,75. ¿Qué significa este resultado?", ["Que el alumbrado general necesita al menos 4 puntos repartidos en una cuadrícula de 2 × 2", "Que el alumbrado general necesita al menos 25 puntos", "Que basta con medir un punto debajo de cada luminaria", "Que hay que medir sobre el suelo"], 0]
       ]
     },
     {
@@ -679,57 +693,64 @@ const M5 = {
       min: 10,
       src: ER,
       obj: [
-        "Calcular la separación máxima entre puntos en una tarea extensa mediante la tabla rápida o la fórmula p = 0,2 × 5^(log d).",
-        "Aplicar el método con un ejemplo resuelto sencillo de banco de trabajo.",
-        "Evitar el error de hacer coincidir los puntos de la malla con la separación de las luminarias."
+        "Elegir con la tabla rápida la separación entre puntos en una zona de tarea.",
+        "Distinguir dónde se mide según el tipo de zona y evitar los errores típicos."
       ],
       b: [
-        ["1. Tarea extensa: la longitud fija la separación",
-          FIGI("assets/l42-malla-tarea.webp","Vista oblicua de un banco de trabajo con una cuadrícula regular de celdas de medición desplazada respecto a las luminarias","Mide siempre en el centro de cada celda y evita que la cuadrícula coincida con el ritmo de las luminarias",900,506) +
-          "<p>Cuando la zona de tarea es grande (por ejemplo, un banco largo de montaje o una mesa de inspección), la separación máxima <b>p</b> entre puntos depende de la dimensión mayor <b>d</b> del área de tarea (UNE-EN 12464-1:2012, tabla 4, reproducida por el INSST en 2024; conviene contrastar con la edición de 2022 al redactar informes):</p>" +
-          NOTE("<b>p = 0,2 × 5<sup>log d</sup></b><br>Donde <b>d</b> es la dimensión mayor del área (en metros), <b>log</b> es el logaritmo decimal y <b>p</b> es la separación máxima entre puntos (en metros).") +
-          "<p>En la práctica, no necesitas calcular logaritmos de cabeza en la visita: lleva esta <b>tabla rápida</b> (también está en la ficha de campo):</p>" +
-          T(["Longitud mayor d (m)", "Separación máx. p (m)", "Puntos mínimos en ese lado"], [
-            ["0,40 m", "0,15 m", "3"],
-            ["1,00 m", "0,20 m", "5"],
-            ["2,00 m", "0,30 m", "6"],
-            ["5,00 m", "0,60 m", "8"],
-            ["10,00 m", "1,00 m", "10"],
-            ["25,00 m", "2,00 m", "12"]
-          ])
+        ["1. Área de tarea: consulta la tabla rápida",
+          FIGI("assets/l42-malla-tarea.webp","Planta de un área de tarea dividida en celdas, con puntos azules en el centro y luminarias amarillas fuera de los puntos","En el área de tarea, reparte los puntos por toda la superficie y mide en el plano donde se trabaja",1200,760) +
+          "<p>Medir el alumbrado general no sustituye a medir cada tarea. En una mesa grande o una zona de trabajo extensa, mira <b>cuánto mide su lado más largo</b> y busca esa medida en esta tabla:</p>" +
+          T(["Tamaño del lado más largo", "Separación aproximada entre puntos", "Puntos indicados para ese lado"], [
+            ["0,40 m", "0,15 m", "<b>3</b>"],
+            ["1 m", "0,20 m", "<b>5</b>"],
+            ["2 m", "0,30 m", "<b>6</b>"],
+            ["5 m", "0,60 m", "<b>8</b>"],
+            ["10 m", "1 m", "<b>10</b>"],
+            ["25 m", "2 m", "<b>12</b>"]
+          ]) +
+          "<p>La tabla recoge valores redondeados de la UNE-EN 12464-1:2012 (tabla 4), reproducida por el INSST (2024). Antes de usarla en un informe, contrástala con la edición de 2022.</p>"
         ],
-        ["2. Ejemplo resuelto sencillo (datos ficticios)",
-          "<p>Supón un banco de trabajo de <b>2,0 m de largo × 0,6 m de ancho</b> (datos ficticios):</p>" +
-          UL([
-            "<b>Paso A · Dimensión mayor:</b> d = <b>2,0 m</b>.",
-            "<b>Paso B · Separación máxima:</b> con la fórmula sale p = 0,2 × 5<sup>log 2</sup> ≈ <b>0,32 m</b> (la tabla da 0,30 m y mínimo 6 puntos).",
-            "<b>Paso C · Reparto de celdas:</b> en el lado de 2,0 m ponemos <b>7 puntos</b> (separados 2,0 / 7 = 0,29 m ≤ 0,32 m) y en el lado de 0,6 m ponemos <b>2 puntos</b> (separados 0,30 m ≤ 0,32 m).",
-            "<b>Resultado:</b> una malla de <b>7 × 2 = 14 puntos</b>, midiendo en el centro de cada celda."
-          ])
+        ["2. Haz esto: la cuadrícula del área de tarea",
+          OL([
+            "<b>Mide el largo y el ancho del área de tarea.</b> Mide solo la superficie donde se realiza esa tarea, no todo el local.",
+            "<b>Busca el lado más largo en la tabla rápida.</b> Lee la separación entre puntos y cuántos puntos corresponden a ese lado. Si la medida está entre dos filas, puedes usar la separación de la fila inmediatamente superior (la de menor tamaño), que da una cuadrícula más densa, o calcular la separación con la fórmula.",
+            "<b>Repite el reparto en el otro lado.</b> Divide el lado corto en partes de tamaño parecido a esa separación, de modo que las celdas sean lo más cuadradas posible. Para calcularlo, divide el lado corto entre la separación y redondea al número entero más cercano; como mínimo, deja una celda.",
+            "<b>Marca el centro de cada celda y mide allí.</b> Evita que la cuadrícula coincida con las luminarias, numera los puntos y coloca el sensor <b>en el plano de la tarea y paralelo a ella</b>, aunque sea inclinada o vertical."
+          ]) +
+          NOTE("<b>Si quieres saber de dónde sale.</b> La separación <b>p</b> entre puntos se calcula con:<br><b>p = 0,2 × 5<sup>log d</sup></b><br><b>d</b> es la dimensión mayor del área y <b>p</b> es la separación máxima orientativa de la cuadrícula, ambas en metros. El logaritmo es decimal. Los valores de la tabla están redondeados; por eso pueden diferir ligeramente del resultado de la fórmula. En campo, puedes usar la tabla.")
         ],
-        ["3. Dos reglas prácticas para no sesgar la malla",
-          UL([
-            "<b>Mide en el centro de cada celda:</b> así representas toda la superficie por igual.",
-            "<b>Evita que la malla coincida con las luminarias:</b> si todos tus puntos caen justo debajo de los focos, sobrestimarás la luz; si todos caen en el hueco entre focos, la subestimarás. Desplaza o ajusta el número de celdas para que no coincidan.",
-            "<b>Numera los puntos en el plano:</b> dibuja el croquis antes de medir para que el punto 7 del plano sea el punto 7 de tu tabla de lecturas."
-          ])
+        ["3. Recuerda qué hacer en cada tipo de zona",
+          T(["Zona", "Dónde pones los puntos", "Altura de medición"], [
+            ["<b>Alumbrado general</b>", "Cuadrícula según K", "En horizontal, a <b>85 cm</b> del suelo"],
+            ["<b>Tarea extensa</b>", "Cuadrícula según el tamaño del área de tarea", "En el plano de la tarea"],
+            ["<b>Tarea pequeña</b>", "Puede bastar 1 punto en el centro; mejor varios si hay sombras", "En el plano de la tarea"],
+            ["<b>Vía de circulación</b>", "En el eje del pasillo: bajo las luminarias, entre ellas, en cruces y escalones", "<b>En el suelo</b>"]
+          ]) +
+          "<p>Antes de medir, deja anotados el escenario de medición y la regla con la que decidirás si la zona cumple.</p>"
+        ],
+        ["4. Errores típicos",
+          ALERT("<b>Errores típicos</b>" + UL([
+            "<b>Medir pocos puntos:</b> una cuadrícula con menos puntos que el mínimo puede dejar zonas oscuras sin detectar. Respeta el mínimo de la tabla y añade puntos si hay sombras.",
+            "<b>Medir solo bajo las luminarias:</b> ahí suele haber más luz y el resultado parece mejor de lo que es. Reparte los puntos por toda la zona y evita que la cuadrícula coincida con las luminarias.",
+            "<b>Medir sobre el suelo en lugar de en el plano de trabajo:</b> el alumbrado general se mide a 85 cm del suelo y cada tarea, en su propio plano. En el suelo solo se miden las vías de circulación."
+          ]))
         ]
       ],
-      key: "En tareas extensas, la dimensión mayor d fija la separación máxima p entre puntos (p = 0,2 × 5^log d o tabla rápida). Mide en el centro de cada celda, numera el plano y evita que la malla coincida con la separación de las luminarias.",
+      key: "En una tarea extensa, el tamaño del área indica en la tabla rápida la separación entre puntos. Mide en el centro de cada celda y en el plano de la tarea. Respeta el mínimo de puntos y no midas solo bajo las luminarias.",
       q: [],
       eq: [
-        ["En una tarea extensa, ¿por qué debes evitar que la separación de la malla coincida con la separación de las luminarias?", ["Porque sesgaría la medición al hacer caer todos los puntos justo debajo de los focos o todos en las zonas oscuras entre ellos", "Porque el luxómetro se bloquea cuando se alinea con una luminaria", "Porque obliga a medir a 85 cm en lugar de en la mesa", "Porque reduce a la mitad la incertidumbre de calibración"], 0],
-        ["Según la tabla de malla para tareas extensas (d = 2,0 m, p ≈ 0,30–0,32 m), ¿por qué una cuadrícula de 7 × 2 puntos en un banco de 2,0 × 0,6 m es válida?", ["Porque la separación resultante (0,29 m en largo y 0,30 m en ancho) es inferior a la separación máxima p", "Porque 14 es siempre el número obligatorio en cualquier mesa", "Porque coincide exactamente con el índice K del local", "Porque solo mide los extremos del banco"], 0],
-        ["Dentro de cada celda de la malla de medición, ¿en qué posición concreta debe colocarse la fotocélula?", ["En el centro de cada celda", "En la esquina más cercana a la ventana", "Siempre en el borde exterior del banco", "Pegada a la pared más próxima"], 0]
+        ["Una zona de tarea tiene un lado más largo de 10 m. Según la tabla rápida de tareas, ¿qué separación orientativa y cuántos puntos corresponden a ese lado?", ["1 m de separación y 10 puntos", "0,20 m de separación y 5 puntos", "2 m de separación y 12 puntos", "Un único punto para toda la zona"], 0],
+        ["Al medir un pasillo de uso habitual, ¿cómo colocas los puntos?", ["En el eje del pasillo y en el suelo: bajo las luminarias, entre ellas, en cruces y en escalones", "En una cuadrícula de alumbrado general, a 85 cm del suelo", "Solo junto a la pared, a la altura de los ojos", "En un único punto, justo debajo de la primera luminaria"], 0],
+        ["Una persona trabaja sobre una superficie inclinada. ¿Dónde colocas el sensor para medir esa tarea?", ["En el plano de la tarea, paralelo a la superficie inclinada", "Siempre sobre el suelo", "Siempre en horizontal, a 85 cm del suelo", "Pegado a la luminaria más cercana"], 0]
       ]
     }
   ],
   fq: [
-    ["¿Qué mide H en la fórmula del índice del local K = (L × A) / [H × (L + A)]?", ["La altura de las luminarias por encima del plano de trabajo de 85 cm (no la altura del techo)", "La altura total del techo desde el suelo", "La distancia del trabajador a la ventana", "La longitud de la luminaria"], 0],
-    ["Un taller mide 12 × 8 m y las luminarias están a 3,35 m del suelo (H = 2,50 m → K = 1,92). ¿Cuántos puntos mínimos exige el alumbrado general?", ["9 puntos (porque 1 ≤ K < 2)", "4 puntos", "16 puntos", "25 puntos"], 0],
-    ["En una vía de circulación, ¿cómo se reparten los puntos y a qué altura se mide?", ["En el eje del pasillo (bajo luminarias, entre ellas, en cruces y escalones) y a ras de suelo", "En cuadrícula de índice K a 85 cm del suelo", "Un solo punto en el centro del pasillo a 1,20 m", "Solo en las esquinas del local"], 0],
-    ["En la fórmula de malla para tareas extensas p = 0,2 × 5^(log d), ¿qué representan d y p?", ["d es la dimensión mayor del área de tarea y p la separación máxima entre puntos (ambas en metros)", "d es la distancia al techo y p la potencia de la lámpara", "d es el número de trabajadores y p el porcentaje de incertidumbre", "d es la anchura del pasillo y p el nivel en lux"], 0],
-    ["¿Qué precaución básica debes tener al dibujar la malla sobre el plano de una zona?", ["Medir en el centro de cada celda, numerar los puntos y evitar que la malla coincida con el ritmo de las luminarias", "Alinear todos los puntos justo debajo de las luminarias", "No numerar los puntos para poder reordenarlos después", "Usar siempre exactamente 4 puntos independientemente del tamaño"], 0]
+    ["Has obtenido K = 1,5 para el alumbrado general de un local. Según la tabla rápida, ¿cuántos puntos mínimos necesitas?", ["9 puntos (3 × 3)", "4 puntos (2 × 2)", "16 puntos (4 × 4)", "25 puntos (5 × 5)"], 0],
+    ["Para preparar la cuadrícula del alumbrado general, ¿qué distancia es la altura útil (H)?", ["Desde el plano de trabajo, a 85 cm del suelo, hasta las luminarias", "Desde el suelo hasta el techo, en todos los casos", "Desde el suelo hasta el plano de trabajo", "La distancia entre dos luminarias"], 0],
+    ["Una zona de tarea tiene un lado más largo de 5 m. Según la tabla rápida de tareas, ¿qué datos corresponden a ese lado?", ["Separación aproximada de 0,60 m y 8 puntos", "Separación aproximada de 0,15 m y 3 puntos", "Separación aproximada de 1 m y 10 puntos", "Separación aproximada de 2 m y 12 puntos"], 0],
+    ["Ya has dividido un local en celdas iguales para medir el alumbrado general. ¿Dónde colocas el sensor?", ["En horizontal, a 85 cm del suelo y en el centro de cada celda", "Sobre el suelo, en una esquina de cada celda", "A 85 cm del suelo, pero solo debajo de las luminarias", "En vertical, pegado a las paredes"], 0],
+    ["Al dibujar la cuadrícula ves que todos los puntos coinciden con las luminarias. ¿Qué haces?", ["Ajusto la cuadrícula, sin bajar del mínimo de puntos, para que no coincida con las luminarias", "Mantengo la cuadrícula porque debajo de las luminarias se mide mejor", "Elimino la mitad de los puntos", "Pongo todos los puntos sobre el suelo"], 0]
   ]
 };
 const M6 = {
@@ -1102,7 +1123,7 @@ const M9 = {
 
 const MODS=[M1,M2,M3,M4,M5,M6,M7,M8,M9];
 
-window.__COURSE_BUILD__="20261231164515";
+window.__COURSE_BUILD__="20270101094457";
 (function(){try{const B=window.__COURSE_BUILD__,k="prl_ilu_build";const o=localStorage.getItem(k);localStorage.setItem(k,B);if(o&&o!==B&&!sessionStorage.getItem("rl_"+B)){sessionStorage.setItem("rl_"+B,"1");location.reload()}}catch(e){}})();
 setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/__COURSE_BUILD__="([^"]+)"/);if(m&&m[1]!==window.__COURSE_BUILD__&&!sessionStorage.getItem("rl_"+m[1])){try{tick(2)}catch(e){}sessionStorage.setItem("rl_"+m[1],"1");localStorage.setItem("prl_ilu_build",m[1]);setTimeout(()=>location.reload(),400)}}).catch(()=>{})},600000);
 const KEY="curso-prl-ilu-v1";
@@ -1176,13 +1197,13 @@ if(j===q[2]){ok++;fb.textContent="✔ ¡Correcto!";fb.style.color="var(--ok)"}el
 if(++ans===qs.length){const s=$("#sc-"+id);s.innerHTML=`Puntuación: ${ok}/${qs.length} ${ok>=need?"🎉 ¡Superado!":(failMsg||"🔁 Repasa la lección y vuelve a intentarlo.")} <button id="retry-${id}">Repetir</button>`;$("#retry-"+id).onclick=()=>go(parse(st.last));onDone(ok)}})});}
 function lesson(m,i){const LL=MODS[m].L,l=LL[i],k=m+"-"+i;main.innerHTML=`<div><span class="tag">Lección ${m} · Apartado ${i+1} de ${LL.length}</span><h2>${l.ico} ${l.t}</h2><div class="meta"><span>📖 Lectura</span><span>📚 ${l.src}</span></div>
 <div class="card"><b>🎯 Objetivos.</b> Al terminar esta lección podrás:${UL(l.obj)}</div>
-${l.b.map((b,j)=>`<details class="bl" ${j<2?"open":""}><summary>${b[0]}</summary><div>${b[1]}</div></details>`).join("")}
+${l.b.map((b,j)=>`<details class="bl" ${j<2||m===4?"open":""}><summary>${b[0]}</summary><div>${b[1]}</div></details>`).join("")}
 ${l.key?`<div class="card key"><b>💡 Idea clave.</b> ${l.key}</div>`:""}
 <p class="note rdnote">${i<LL.length-1?"Cuando hayas leído este apartado, pulsa «Siguiente» para continuar.":"Cuando hayas leído este apartado, pulsa «Siguiente» para hacer el test final de la lección: 5 preguntas, y hay que acertar 5 de 5 (100 %) para superar la lección."}</p>
 <div class="pn"><button id="prev">◀ ${i?"Lección "+m+"."+i:"Portada"}</button><button class="btn" id="next">Siguiente: ${i<LL.length-1?"Lección "+m+"."+(i+2):"Test final de la lección"} ▶</button></div></div>`;
 $("#prev").onclick=()=>go(i?{m,p:i-1}:{p:"home"});$("#next").onclick=()=>{markRead(k);save();go({m,p:i<LL.length-1?i+1:"final"})};bindMedia();}
 function shuffle(a){for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a}
-function finalTest(m){const bank=MODS[m].lf||MODS[m].L.flatMap(l=>l.q.concat(l.x||[])),pool=shuffle(bank.slice());
+function finalTest(m){const bank=MODS[m].lf||MODS[m].fq||MODS[m].L.flatMap(l=>l.q.concat(l.x||[])),pool=shuffle(bank.slice());
 const n=Math.min(FINALN,pool.length),need=n,k=m+"-final";
 const qs=pool.slice(0,n).map(q=>{const o=shuffle(q[1].map((t,j)=>({t,c:j===q[2]})));return[q[0],o.map(x=>x.t),o.findIndex(x=>x.c)]});
 main.innerHTML=`<div><div class="hero"><span class="tag" style="background:#ffffff22;color:#fff;border-color:#ffffff55">Evaluación</span><h2>🏁 Test final · Lección ${m}: ${MODS[m].t}</h2><p>${n} preguntas al azar de un banco de ${pool.length}. <b>Necesitas ${need} de ${n} aciertos (100 %) para superar la lección.</b> ${st.done[k]?"✅ Superado. ":""}${st.scores[k]!=null?"Mejor nota: "+st.scores[k]+"/"+n:""}</p></div><div class="card">${quizHTML(qs,"f"+m)}</div>
@@ -1365,7 +1386,7 @@ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.st
 $("#ubtn").onclick=()=>go({p:"account"});
 (async()=>{let rv=null;try{rv=new URLSearchParams(location.search).get("revision")}catch(e){}
 if(rv&&crypto&&crypto.subtle){try{const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(rv));REV=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")===REVH}catch(e){}}
-if(REV){U={name:"Modo revisión",dni:"REVISION",company:"Previjob",email:""};TOKEN=null;st=emptySt();const bn=document.createElement("div");bn.id="revbanner";bn.setAttribute("role","status");bn.style.cssText="position:sticky;top:0;z-index:9999;background:#e67e22;color:#fff;font-weight:800;text-align:center;padding:7px 10px;font-family:Montserrat,sans-serif;letter-spacing:.04em";bn.textContent="👁️ MODO REVISIÓN · navegación libre · no se guarda ningún progreso ni se registra ningún alumno";document.body.prepend(bn);setHeader();go({p:"home"});return}
+if(REV){U={name:"Modo revisión",dni:"REVISION",company:"Previjob",email:""};TOKEN=null;st=emptySt();const bn=document.createElement("div");bn.id="revbanner";bn.setAttribute("role","status");bn.style.cssText="position:sticky;top:0;z-index:9999;background:#e67e22;color:#fff;font-weight:800;text-align:center;padding:7px 10px;font-family:Montserrat,sans-serif;letter-spacing:.04em";bn.textContent="👁️ MODO REVISIÓN · navegación libre · no se guarda ningún progreso ni se registra ningún alumno";document.body.prepend(bn);setHeader();const qp=new URLSearchParams(location.search),ql=qp.get("leccion"),qa=qp.get("apartado")==="2"?1:0;go(ql!==null&&/^\d+$/.test(ql)&&MODS[+ql]?{m:+ql,p:qa}:{p:"home"});return}
 {const S=LS.get(SK,null);if(S&&S.token&&S.user){U=S.user;TOKEN=S.token;st=Object.assign(emptySt(),LS.get(KEY+":"+U.dni,null)||{});tLast=document.visibilityState==="visible"?Date.now():null;setHeader();go(parse(st.last||"home"));
 api("/api/me").then(r=>{if(r.status===401)return expired();if(!r.ok)return;api("/api/session",{method:"POST"}).catch(()=>{});U=r.j.user;LS.set(SK,{token:TOKEN,user:U});setHeader();if(st.dirty)sync();else{const l=st.last,ts=st.timeSec|0,lo={timeByKey:st.timeByKey,attempts:st.attempts};st=Object.assign(emptySt(),r.j.progress);st.last=l||st.last;st.timeSec=Math.max(st.timeSec|0,ts);mx(st,lo);LS.set(KEY+":"+U.dni,st);refreshNav();syncState("ok")}}).catch(()=>syncState("off"))}
 else{setHeader();auth()}}})();
